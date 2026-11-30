@@ -1203,13 +1203,14 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 
 /* The hub: one tile per service, by family; every tile opens that service's own page (20b) */
 [data-page="services"] .svc-tiles { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
-[data-page="services"] .svc-tile { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); min-height: 16rem; padding: var(--s-7) var(--pad) var(--s-6); border-radius: var(--r-lg); background: var(--paper-2); text-align: center; }
-[data-page="services"] .section-sand .svc-tile { background: var(--card); }
+/* A tile ends on the colour its band is not: grey on a white band, white on a grey band. A family sets only its tint, so re-ordering the bands cannot hide a tile. */
+[data-page="services"] .svc-tile { --tile-end: var(--paper-2); position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--s-2); min-height: 16rem; padding: var(--s-7) var(--pad) var(--s-6); border-radius: var(--r-lg); background: linear-gradient(165deg, var(--tile-tint, var(--tile-end)), var(--tile-end) 75%); text-align: center; }
+[data-page="services"] .section-sand .svc-tile { --tile-end: var(--card); }
 /* Each family has its own tint and icon colour */
-[data-page="services"] #build .svc-tile { --fam: var(--glow-1); background: linear-gradient(165deg, var(--tint-1), var(--paper-2) 75%); }
-[data-page="services"] #keep .svc-tile { --fam: var(--glow-4); background: linear-gradient(165deg, var(--tint-4), var(--card) 75%); }
-[data-page="services"] #win .svc-tile { --fam: var(--glow-2); background: linear-gradient(165deg, var(--tint-2), var(--paper-2) 75%); }
-[data-page="services"] #grow .svc-tile { --fam: var(--glow-3); background: linear-gradient(165deg, var(--tint-3), var(--card) 75%); }
+[data-page="services"] #build .svc-tile { --fam: var(--glow-1); --tile-tint: var(--tint-1); }
+[data-page="services"] #keep .svc-tile { --fam: var(--glow-4); --tile-tint: var(--tint-4); }
+[data-page="services"] #win .svc-tile { --fam: var(--glow-2); --tile-tint: var(--tint-2); }
+[data-page="services"] #grow .svc-tile { --fam: var(--glow-3); --tile-tint: var(--tint-3); }
 [data-page="services"] .svc-tile { transition: translate var(--t) var(--ease), box-shadow var(--t) var(--ease); }
 @media (hover: hover) { [data-page="services"] .svc-tile:hover { translate: 0 calc(-1 * var(--s-1)); box-shadow: var(--shadow-3); } }
 [data-page="services"] .svc-tile-ico { width: 2.5rem; height: 2.5rem; margin-bottom: var(--s-2); fill: none; stroke: var(--fam, var(--ink)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
