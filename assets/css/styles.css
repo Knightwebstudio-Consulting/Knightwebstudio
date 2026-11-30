@@ -1591,6 +1591,7 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="pricing"] .bundle>*{width:min(100% - var(--s-3),var(--maxw-card))}
 
 /* Care plans */
+[data-page="pricing"] #care .fine{max-width:var(--measure)}
 [data-page="pricing"] .card :is(.ticks,.btn-row){justify-self:stretch;column-gap:var(--gap)}
 @media (min-width:760px){
 [data-page="pricing"] .price-groups>:nth-child(2){grid-area:2/1}
@@ -1812,8 +1813,11 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="checkout"] .till-side .btn-row { justify-self: stretch; }
 /* /pay/: each price list fills its column */
 [data-page="pay"] .pay-groups .pricelist { justify-self: stretch; }
-/* /pay/: the project column holds three groups (start, final payment, payment plan), spaced like the columns */
+/* /pay/: each column holds two groups (start and the payment plan; final payment and the monthly plans), spaced like the columns.
+   Every button sits in a button row, clear of the price above it; the closing line keeps to the reading measure */
 [data-page="pay"] .pay-groups { row-gap: var(--stack); }
+[data-page="pay"] .pay-choice { margin-top: var(--s-3); }
+[data-page="pay"] .pay-groups ~ .fine { max-width: var(--measure); }
 [data-page="pay"] .pay-groups > .stack:has(> .stack) { --stack-gap: var(--stack); }
 [data-page="pay"] .pay-groups > .stack > .stack { --stack-gap: var(--s-4); justify-self: stretch; }
 
