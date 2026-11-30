@@ -76,6 +76,7 @@
   --fs-figure: clamp(5rem, 2rem + 13vw, 8rem);
   --fs-price: clamp(2.5rem, 2rem + 2vw, 3.5rem);
   --fs-h1: clamp(2.5rem, 10vw, 3.5rem);
+  --fs-h1-home: clamp(2rem, 9vw, 3.5rem);   /* the home headline below 600px: each of its two sentences keeps to one line from 360px */
   --fs-h2: clamp(2rem, 1.3rem + 3vw, 3rem);
   --fs-title: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
   --fs-h3: clamp(1.3125rem, 1.15rem + .6vw, 1.5625rem);
@@ -1134,6 +1135,13 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="home"] .hero { padding-block: var(--s-8) 0; text-align: center; overflow: hidden; }
 [data-page="home"] .hero-in { display: grid; justify-items: center; }
 [data-page="home"] .hero .lede { margin: var(--s-4) auto 0; max-width: 26em; }
+/* On a phone the headline is two lines, a sentence each, and the place line is left to the top strip, which already
+   says it: that brings the laptop onto the first screen */
+@media (max-width: 599.98px) {
+  [data-page="home"] .hero h1 { font-size: var(--fs-h1-home); }
+  [data-page="home"] .hero h1 .l { display: block; }
+  [data-page="home"] .hero .eyebrow { display: none; }
+}
 [data-page="home"] .hero .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-6); }
 [data-page="home"] .hero-device { width: min(100%, 54rem); margin-top: var(--s-8); }
 [data-page="home"] .hero-device .devices { width: 100%; }
