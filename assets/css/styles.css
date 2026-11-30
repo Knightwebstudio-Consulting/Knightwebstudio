@@ -1303,17 +1303,51 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 @media (min-width: 1100px) { [data-page="service"] .svc-grid { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); } }
 
 [data-page="service"] .svc-tiers { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
-[data-page="service"] .svc-tier { display: flex; flex-direction: column; gap: var(--s-2); }
+[data-page="service"] .svc-tier { position: relative; display: flex; flex-direction: column; gap: var(--s-2); }
 [data-page="service"] .svc-tier p { margin: 0; }
 [data-page="service"] .svc-tier-pop { border-color: var(--ink); }
+/* "Most popular" is a tab on the card's top edge, as on /pricing/ */
+[data-page="service"] .svc-tier .popular { position: absolute; left: var(--pad); top: 0; translate: 0 -50%; }
 [data-page="service"] .svc-tier-name { color: var(--ink); font-weight: 600; }
-[data-page="service"] .svc-tier-price { color: var(--ink); font: 600 var(--fs-price)/1 var(--font-display); letter-spacing: -.025em; }
+[data-page="service"] .svc-tier-price { color: var(--ink); font: 600 var(--fs-price)/1 var(--font-display); letter-spacing: -.025em; white-space: nowrap; }
 [data-page="service"] .svc-tier-plan { color: var(--ink-3); font-size: var(--fs-label); }
 [data-page="service"] .svc-tier-what { color: var(--ink-2); font-size: var(--fs-sm); }
-[data-page="service"] .svc-tier-spec { display: grid; gap: var(--s-3); margin: var(--s-2) 0 var(--s-4); padding-top: var(--s-4); border-top: var(--seam); }
+[data-page="service"] .svc-tier-spec { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s-3); margin: var(--s-2) 0 var(--s-4); padding-top: var(--s-4); border-top: var(--seam); }
 [data-page="service"] .svc-tier-spec dt { color: var(--ink-3); font-size: var(--fs-label); }
 [data-page="service"] .svc-tier-spec dd { margin: 0; color: var(--ink); font-size: var(--fs-sm); line-height: 1.45; }
-[data-page="service"] .svc-tier .btn { align-self: flex-start; margin-top: auto; }
+[data-page="service"] .svc-tier .btn { margin-top: auto; padding-inline: var(--s-3); }   /* the standard button, the card's full width (.btn-block); the side padding only sets where a long label wraps */
+/* Cards compared side by side share their row lines: name, price, payment line, description, the facts, then the button.
+   Rows are spaced by margins, not gaps, so a row no card uses (the payment line on the monthly plans) takes no room. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 760px) {
+    [data-page="service"] .svc-tiers { --rows: 6; row-gap: 0; margin-bottom: calc(-1 * var(--gap)); }
+    [data-page="service"] .svc-tier { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span var(--rows); grid-template-rows: subgrid; gap: 0; margin-bottom: var(--gap); }
+    [data-page="service"] .svc-tier-name { grid-row: 1; }
+    [data-page="service"] .svc-tier-price { grid-row: 2; }
+    [data-page="service"] .svc-tier-plan { grid-row: 3; }
+    [data-page="service"] .svc-tier-what { grid-row: 4; }
+    [data-page="service"] .svc-tier-spec { grid-row: 5 / -2; margin-top: var(--s-4); }
+    [data-page="service"] .svc-tier .btn { grid-row: -2; }
+    [data-page="service"] .svc-tier :is(.svc-tier-price, .svc-tier-plan, .svc-tier-what, .btn) { margin-top: var(--s-2); }
+  }
+}
+/* .svc-tiers-rows: every card lists the same facts in the same order (the website packages), so each fact shares a row too.
+   The row count follows the longest list (up to 8 facts), so no number is kept in the HTML. */
+@supports (grid-template-rows: subgrid) and selector(:has(a)) {
+  @media (min-width: 760px) {
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(2)) { --rows: 7; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(3)) { --rows: 8; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(4)) { --rows: 9; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(5)) { --rows: 10; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(6)) { --rows: 11; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(7)) { --rows: 12; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(8)) { --rows: 13; }
+    [data-page="service"] .svc-tiers-rows .svc-tier-spec { grid-template-rows: subgrid; gap: 0; }
+    [data-page="service"] .svc-tiers-rows .svc-tier-spec > div + div { margin-top: var(--s-3); }
+  }
+}
+/* Three and four cards across are narrow just above 1100px: the price steps down a size there, and never breaks in two */
+@media (min-width: 1100px) and (max-width: 1279.98px) { [data-page="service"] .svc-tier-price { font-size: var(--fs-h2); } }
 [data-page="service"] .svc-receipt { margin-inline: auto; }
 @media (min-width: 760px) { [data-page="service"] .svc-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { [data-page="service"] .svc-tiers { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); } }
