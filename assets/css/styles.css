@@ -1628,12 +1628,14 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 /* == 27 City pages: [data-page="city"], the four /web-design-<town>/ pages == */
 /* The four town pages: what they add to the shared parts */
 
-/* Head: the town's name fills the column (--em on the h1 is its measured width in em, plus 3% air); the brush paints in once */
+/* Head: the town's name is the h1 size, the lines round it the title size, all on one 1.2 line so the space over and under the name is the same.
+   --em on the h1 is the name's measured width in em, plus 3% air: on a very narrow phone the name shrinks to stay on one line.
+   The name's colour is clipped to its box, so the box carries room under the baseline for the tails of g, p and y */
 [data-page="city"] .city-title { max-width: none; container-type: inline-size; }
 [data-page="city"] .city-title > span { display: block; font-size: var(--fs-title); line-height: 1.2; letter-spacing: -.015em; }
-[data-page="city"] .city-title > .city-name { margin-bottom: .24em; font-size: var(--fs-h1); line-height: 1; letter-spacing: -.03em; }
-@supports (width: 1cqi) { [data-page="city"] .city-title > .city-name { font-size: min(var(--fs-figure), calc(100cqi / var(--em))); } }
-[data-page="city"] .city-name .mark { display: inline-block; white-space: normal; overflow-wrap: anywhere; }
+[data-page="city"] .city-title > .city-name { font-size: var(--fs-h1); letter-spacing: -.03em; }
+@supports (width: 1cqi) { [data-page="city"] .city-title > .city-name { font-size: min(var(--fs-h1), calc(100cqi / var(--em))); } }
+[data-page="city"] .city-name .mark { display: inline-block; padding-bottom: .1em; margin-bottom: -.1em; white-space: normal; overflow-wrap: anywhere; }
 [data-page="city"] .city-name .mark::after { bottom: -.22em; animation: kws-brush var(--t-slow) var(--ease) var(--t) both; }
 /* A phone's head has one button, so the prices stay on the first screen. From 1280 intro left, action right */
 /* Below 600px the eyebrow's halves stack without the dot, as on the home page */
