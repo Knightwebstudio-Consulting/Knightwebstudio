@@ -712,10 +712,11 @@ a.price-strip .price-strip-note { color: var(--blue); text-decoration: underline
 .bizcard-name span { display: block; margin-top: var(--s-1); color: var(--ink-3); }
 .bizcard-lines { list-style: none; }
 .bizcard-lines :is(a, span) { display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--tap); color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.bizcard-lines a { color: var(--blue); }   /* the phone and the email can be pressed; the place line cannot */
 .bizcard-lines .ico { color: var(--ink-3); }
 /* A phone's card tightens its top row; the tagline stays on one line */
 @media (max-width: 599.98px) { .bizcard { --crest: 2rem; } .bizcard-top { gap: var(--s-2); } .bizcard-top span { letter-spacing: 0; word-spacing: -.1em; } }
-@media (hover: hover) { .bizcard-lines a:hover { color: var(--blue); text-decoration: underline; } }
+@media (hover: hover) { .bizcard-lines a:hover { color: var(--blue-deep); text-decoration: underline; } }
 
 /* == 13 Mocks and figures == */
 /* Nothing in a mock is blue: blue is for things you can press */
@@ -1607,7 +1608,7 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 
 /* The three projects: one link a row */
 [data-page="about"] .projects a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--s-1) var(--s-3);min-height:var(--btn-h);padding:var(--s-3) 0;border-bottom:var(--edge);color:var(--ink);text-decoration:none}
-[data-page="about"] .project-name{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:.25em}
+[data-page="about"] .project-name{color:var(--blue);text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:.25em}
 [data-page="about"] .project-kind{grid-area:2/1/auto/-1;color:var(--ink-2);font-size:var(--fs-sm);line-height:1.45}
 [data-page="about"] .projects .ico{grid-area:1/2;align-self:center;color:var(--blue);transition:var(--move)}
 [data-page="about"] .projects a:active .project-name{color:var(--blue-deep)}
@@ -1635,7 +1636,7 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="about"] .terms>li{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (hover: hover){
-[data-page="about"] .projects a:hover .project-name{color:var(--blue)}
+[data-page="about"] .projects a:hover .project-name{color:var(--blue-deep)}
 [data-page="about"] .projects a:hover .ico{transform:translate(var(--s-0),calc(-1*var(--s-0)))}
 }
 
@@ -1688,12 +1689,12 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="contact"] .talk{justify-items:stretch;justify-self:start;gap:var(--s-2)}
 [data-page="contact"] .talk>*{margin:0}
 [data-page="contact"] :is(.lede,.steps p,dd){margin:0;text-wrap:balance}
-[data-page="contact"] .talk-tel{display:flex;align-items:center;gap:var(--s-3);min-height:var(--tap);color:var(--ink);font-size:min(var(--fs-h2),8.2vw);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
-[data-page="contact"] .talk-tel .ico{width:.72em;height:.72em;color:var(--brick);stroke-width:2.2}
+[data-page="contact"] .talk-tel{display:flex;align-items:center;gap:var(--s-3);min-height:var(--tap);color:var(--blue);font-size:min(var(--fs-h2),8.2vw);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
+[data-page="contact"] .talk-tel .ico{width:.72em;height:.72em;stroke-width:2.2}
 [data-page="contact"] .talk .btn{margin-top:var(--s-2)}
 .js [data-page="contact"] .talk{grid-template-rows:auto auto auto calc(var(--btn-h) + var(--s-2))}
 [data-page="contact"] .talk-tel:active{color:var(--blue-deep)}
-@media (hover: hover){[data-page="contact"] .talk-tel:hover{color:var(--blue)}}
+@media (hover: hover){[data-page="contact"] .talk-tel:hover{color:var(--blue-deep)}}
 
 /* The enquiry ticket; the stamp lands once */
 [data-page="contact"] .ticket{min-width:0;padding-bottom:var(--s-7)}
