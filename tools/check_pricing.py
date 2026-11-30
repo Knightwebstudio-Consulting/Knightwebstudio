@@ -23,7 +23,7 @@ links = lambda h: [(a, text(t)) for a, t in re.findall(r'<a\b([^>]*)>(.*?)</a>',
 norm = lambda attrs: sorted(re.sub(r'\bclass="[^"]*"', '', attrs).split())
 
 rows = re.findall(r'<tr role="row"[^>]*>\s*<th role="rowheader"[^>]*>(.*?)</th>(.*?)</tr>', table, re.S)
-folders = dict(re.findall(r'<article class="kws-folder" id="pkg-([a-z]+)">(.*?)</article>', stack, re.S))
+folders = dict(re.findall(r'<section class="kws-folder" id="pkg-([a-z]+)">(.*?)</section>', stack, re.S))
 problems = []
 if len(rows) != len(folders):
     problems.append(f'{len(rows)} table rows but {len(folders)} folders')
