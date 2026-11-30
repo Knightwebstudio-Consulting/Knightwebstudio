@@ -7,9 +7,9 @@
 <title>Book a time</title>
 <link rel="icon" href="/favicon.ico">
 <style>
-:root { color-scheme: light dark; --bg:#f5f5f7; --panel:#fff; --ink:#1d1d1f; --ink-3:#6e6e73; --line:#d2d2d7; --well:#f0f0f3; --accent:#2C46C4; --err:#b3261e;
+:root { color-scheme: light dark; --bg:#f5f5f7; --panel:#fff; --ink:#1d1d1f; --ink-3:#6e6e73; --line:#d2d2d7; --well:#f0f0f3; --accent:#2C46C4; --ring:var(--accent); --err:#b3261e;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif; }
-@media (prefers-color-scheme: dark) { :root { --bg:#000; --panel:#1c1c1e; --ink:#f5f5f7; --ink-3:#a1a1a6; --line:#3a3a3c; --well:#2c2c2e; --err:#ff8a80; } }
+@media (prefers-color-scheme: dark) { :root { --bg:#000; --panel:#1c1c1e; --ink:#f5f5f7; --ink-3:#a1a1a6; --line:#3a3a3c; --well:#2c2c2e; --ring:color-mix(in srgb, var(--accent) 50%, #fff); --err:#ff8a80; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
 main { max-width: 640px; margin: 0 auto; padding: 28px 16px 60px; }
@@ -18,7 +18,8 @@ h2.title { font-size: 26px; letter-spacing: -.02em; margin: 0 0 4px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 h2 { font-size: 17px; margin: 22px 0 10px; }
 .muted { color: var(--ink-3); }
-.days { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x mandatory; }
+/* 6px of room inside the scroller for the focus ring (3px + 3px off); the negative margin keeps the days where they were */
+.days { display: flex; gap: 8px; overflow-x: auto; padding: 6px 6px 10px; margin: -4px -6px 0; scroll-padding-inline: 6px; scroll-snap-type: x mandatory; }
 .days button { flex: none; width: 74px; padding: 10px 0; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; scroll-snap-align: start; }
 .days button small { display: block; color: var(--ink-3); font-size: 12px; }
 .days button b { font-size: 20px; }
@@ -44,7 +45,9 @@ textarea { min-height: 80px; resize: vertical; }
 .btn.nav { margin: 0; padding: 8px 14px; }
 footer { text-align: center; margin-top: 20px; font-size: 12px; color: var(--ink-3); }
 footer a { color: inherit; }
-:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+/* A step's heading takes focus when the card changes, so the change is read out: it is not a control and shows no ring */
+h2:focus { outline: none; }
 </style>
 </head>
 <body>
@@ -65,8 +68,15 @@ footer a { color: inherit; }
   function addDays(d, n) { var x = d.split("-").map(Number); return new Date(Date.UTC(x[0], x[1] - 1, x[2] + n)).toISOString().slice(0, 10); }
   function dayLabel(d, opt) { var x = d.split("-").map(Number); return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: "UTC" }, opt)).format(new Date(Date.UTC(x[0], x[1] - 1, x[2]))); }
   function time(iso) { return new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }).format(new Date(iso)); }
-  function fail(m) { box.innerHTML = '<p class="err">' + esc(m || "Something went wrong. Please call us instead.") + "</p>"; }
+  function fail(m) { box.innerHTML = '<p class="err" role="alert">' + esc(m || "Something went wrong. Please call us instead.") + "</p>"; }
   function accent(c) { if (c) document.documentElement.style.setProperty("--accent", c); }
+  // Each step replaces the card. After one the visitor asked for, focus moves into the new card (its heading,
+  // or the control just used when it is still there), so a keyboard or screen-reader visitor is told and keeps their place.
+  function land(id) {
+    var el = id && document.getElementById(id);
+    if (!el || el.disabled) { el = box.querySelector("h2"); if (el) el.setAttribute("tabindex", "-1"); }
+    if (el) el.focus();
+  }
 
   var slotsByDay = {}, from = null;
   function loadSlots(start, then) {
@@ -75,7 +85,7 @@ footer a { color: inherit; }
       slotsByDay = d.slots || {}; from = start; then();
     }).catch(function () { fail(); });
   }
-  function picker(title, onPick) {
+  function picker(title, onPick, focus) {
     var days = []; for (var i = 0; i < 14; i++) days.push(addDays(from, i));
     var first = days.filter(function (d) { return slotsByDay[d]; })[0];
     box.innerHTML = title + '<h2>Pick a day</h2><div class="days" role="group" aria-label="Days">' + days.map(function (d) {
@@ -88,11 +98,16 @@ footer a { color: inherit; }
       s.innerHTML = (slotsByDay[d] || []).map(function (iso) { return '<button type="button" data-t="' + iso + '">' + time(iso) + "</button>"; }).join("");
       Array.prototype.forEach.call(s.querySelectorAll("[data-t]"), function (b) { b.addEventListener("click", function () { onPick(b.dataset.t); }); });
     }
-    Array.prototype.forEach.call(box.querySelectorAll("[data-d]"), function (b) { b.addEventListener("click", function () { show(b.dataset.d); }); });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-d]"), function (b) {
+      b.addEventListener("click", function () { show(b.dataset.d); });
+      // Tab onto a day at the cut edge of the row: bring it to the middle, or the row snaps back and clips its focus ring
+      b.addEventListener("focus", function () { try { if (b.matches(":focus-visible")) b.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} });
+    });
     document.getElementById("prev").disabled = from <= today();
-    document.getElementById("prev").onclick = function () { loadSlots(addDays(from, -14) < today() ? today() : addDays(from, -14), function () { picker(title, onPick); }); };
-    document.getElementById("next").onclick = function () { loadSlots(addDays(from, 14), function () { picker(title, onPick); }); };
+    document.getElementById("prev").onclick = function () { loadSlots(addDays(from, -14) < today() ? today() : addDays(from, -14), function () { picker(title, onPick, "prev"); }); };
+    document.getElementById("next").onclick = function () { loadSlots(addDays(from, 14), function () { picker(title, onPick, "next"); }); };
     show(first);
+    if (focus) land(focus);
   }
 
   function bookForm(iso) {
@@ -106,7 +121,8 @@ footer a { color: inherit; }
       '<div class="hp" aria-hidden="true"><input name="website_url" tabindex="-1" autocomplete="off"></div>' +
       '<p class="fine">We\'ll text or email your confirmation and a reminder. Reply STOP to opt out of texts.</p>' +
       '<button class="btn">Confirm booking</button><p class="err" id="er" role="alert"></p></form>';
-    document.getElementById("chg").onclick = function (e) { e.preventDefault(); start(); };
+    document.getElementById("chg").onclick = function (e) { e.preventDefault(); start(true); };
+    land();
     document.getElementById("bf").addEventListener("submit", function (e) {
       e.preventDefault();
       var f = e.target, er = document.getElementById("er");
@@ -115,25 +131,26 @@ footer a { color: inherit; }
       f.querySelector("button").disabled = true; er.textContent = "";
       post({ op: "book", a: A, c: C, start: picked, name: f.name.value, phone: f.phone.value, email: f.email.value, notes: f.notes.value, website_url: f.website_url.value })
         .then(function (d) {
-          if (d.error) { er.textContent = d.error; f.querySelector("button").disabled = false; if (/taken/.test(d.error)) setTimeout(start, 1500); return; }
+          if (d.error) { er.textContent = d.error; f.querySelector("button").disabled = false; if (/taken/.test(d.error)) setTimeout(function () { start(true); }, 1500); return; }
           box.innerHTML = '<div class="done"><div class="check" aria-hidden="true">✓</div><h2 class=title>You\'re booked</h2><p><b>' + esc(d.when) + "</b><br>with " + esc(info.business) +
             '</p><p class="muted">A confirmation is on its way. Need to change it? <a href="' + esc(d.manage) + '">Reschedule or cancel</a></p></div>';
+          land();
         }).catch(function () { f.querySelector("button").disabled = false; er.textContent = "That didn't go through. Please try again."; });
     });
   }
 
-  function start() {
+  function start(asked) {
     var title = "<h2 class=title>" + esc(info.business) + "</h2><p class=\"muted\">" + esc(info.calendar.name) + " · " + info.calendar.duration + " minutes" +
       (info.calendar.location ? " · " + esc(info.calendar.location) : "") + "</p>" + (info.calendar.description ? "<p>" + esc(info.calendar.description) + "</p>" : "");
-    loadSlots(today(), function () { picker(title, bookForm); });
+    loadSlots(today(), function () { picker(title, bookForm, asked); });
   }
 
-  function manageView() {
-    if (manage.status !== "booked") { box.innerHTML = "<h2 class=title>" + esc(manage.business) + "</h2><p>This appointment was cancelled.</p>" + (manage.account ? '<a class="btn" href="?a=' + encodeURIComponent(manage.account) + "&c=" + encodeURIComponent(manage.calendar.slug) + '">Book a new time</a>' : ""); return; }
+  function manageView(asked) {
+    if (manage.status !== "booked") { box.innerHTML = "<h2 class=title>" + esc(manage.business) + "</h2><p>This appointment was cancelled.</p>" + (manage.account ? '<a class="btn" href="?a=' + encodeURIComponent(manage.account) + "&c=" + encodeURIComponent(manage.calendar.slug) + '">Book a new time</a>' : ""); if (asked) land(); return; }
     box.innerHTML = "<h2 class=title>" + esc(manage.business) + "</h2><p>" + esc(manage.calendar.name) + "<br><b>" + esc(manage.when) + '</b></p><button class="btn" id="rs">Pick a new time</button> <button class="btn secondary" id="cx">Cancel appointment</button><p class="err" id="er" role="alert"></p>';
     document.getElementById("cx").onclick = function () {
       if (!confirm("Cancel this appointment?")) return;
-      post({ op: "cancel", m: M }).then(function (d) { if (d.error) return fail(d.error); manage.status = "cancelled"; manageView(); });
+      post({ op: "cancel", m: M }).then(function (d) { if (d.error) return fail(d.error); manage.status = "cancelled"; manageView(true); });
     };
     document.getElementById("rs").onclick = function () {
       A = manage.account; C = manage.calendar.slug;
@@ -142,8 +159,9 @@ footer a { color: inherit; }
           post({ op: "reschedule", m: M, start: iso }).then(function (d) {
             if (d.error) return alert(d.error);
             box.innerHTML = '<div class="done"><div class="check" aria-hidden="true">✓</div><h2 class=title>Moved</h2><p><b>' + esc(d.when) + "</b></p><p class=\"muted\">We've sent you the new time.</p></div>";
+            land();
           });
-        });
+        }, true);
       });
     };
   }
@@ -158,7 +176,11 @@ footer a { color: inherit; }
       if (d.error) return fail(d.error);
       info = d; tz = d.timezone || tz; accent(d.color); document.title = "Book with " + d.business; start();
     }).catch(function () { fail(); });
-  } else fail("This booking link is missing the business name.");
+  } else {
+    // No business and no appointment in the address: a cut-off link, or someone who typed /book/ to reach the studio
+    box.innerHTML = '<h2 class=title>This booking link is incomplete</h2><p>It is missing the name of the business. Ask the business that sent it for a new link.</p>' +
+      '<p class="muted">Looking for KnightWebStudio? Book a free call here, or call <a href="tel:+12252550837">(225) 255-0837</a>.</p><a class="btn" href="/contact/">Book a free call</a>';
+  }
 })();
 </script>
 </body>

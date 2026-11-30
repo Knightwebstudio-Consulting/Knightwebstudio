@@ -6,7 +6,8 @@
 
 <title>Automation Services in Baton Rouge | KnightWebStudio</title>
 <meta name="description" content="Missed-call text-back, quotes that follow up on their own, online booking, inquiry auto-replies and review requests, plus monthly plans and a website.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://knightwebstudio.com/services/">
 
 <meta property="og:type" content="website">
@@ -26,17 +27,22 @@
 <link rel="manifest" href="/site.webmanifest">
 <script>
   // Set the theme before first paint, so nobody sees a flash of the wrong
-  // one. Light is the default: a saved choice wins, otherwise a device set
-  // to dark gets the night theme. main.js still owns the toggle itself.
+  // one. A saved choice wins and is written to data-theme here, with the
+  // browser bar colour in the same breath. With no saved choice data-theme
+  // stays "auto": the stylesheet and the two theme-color tags follow the
+  // device on their own, also when it changes with the page open, with
+  // script off and on the 404 page. main.js still owns the toggle itself.
   (function () {
     var d = document.documentElement; d.classList.add('js');
     // The header crest builds itself on the first page of a visit only
     try { if (!sessionStorage.getItem('kws-crest')) { d.classList.add('crest-intro'); sessionStorage.setItem('kws-crest', '1'); } } catch (e) {}
     try {
       var t = localStorage.getItem('theme');
-      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      d.setAttribute('data-theme', t);
-    } catch (e) { /* private mode: the stylesheet follows the device instead */ }
+      if (t === 'dark' || t === 'light') {
+        d.setAttribute('data-theme', t);
+        [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = t === 'dark' ? '#000000' : '#FFFFFF'; });
+      }
+    } catch (e) { /* private mode: the page follows the device */ }
     // A visitor who paused the motion gets a still page from the first frame, also where shader.js is not loaded
     try { if (localStorage.getItem('kws-motion') === 'off') d.setAttribute('data-motion', 'off'); } catch (e) {}
     // Scroll reveals hide blocks until main.js shows them. A deferred script has
@@ -435,20 +441,21 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ===================== TOP STRIP ===================== -->
-<div class="topbar">
+<!-- A landmark of its own, and the target of the footer's "Back to top": keyboard focus restarts here on every page -->
+<aside class="topbar" id="top" aria-label="Location and phone">
   <div class="container topbar-inner">
     <p class="topbar-place">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <span><span class="topbar-more">Based in </span>Baton Rouge<span class="topbar-state">, Louisiana</span> · <span class="topbar-remote">Clients everywhere</span><span class="topbar-long">Working with clients everywhere, in person across Greater Baton Rouge</span></span>
+      <span><span class="topbar-more">Based in </span>Baton Rouge<span class="topbar-state">, Louisiana</span> <span class="topbar-remote">· Clients everywhere</span><span class="topbar-long">· Working with clients everywhere, in person across Greater Baton Rouge</span></span>
     </p>
-    <!-- The motion pause control: shader.js shows it (a pill from 1100px, a round button below it) -->
+    <!-- The motion pause control: shader.js shows it. In the strip from 760px (an icon, with its words from 1100px); a phone has it in the menu and the footer -->
     <button class="kws-motion" data-kws="motion" type="button" hidden><svg class="kws-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="kws-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="kws-motion-label"></span></button>
     <a class="topbar-tel" href="tel:+12252550837">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
       <span class="sr-only">Call </span>(225) 255-0837
     </a>
   </div>
-</div>
+</aside>
 <!-- ===================== HEADER ===================== -->
 <header class="site-header" id="site-header">
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
