@@ -1562,7 +1562,7 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="pricing"] .toc-seal{--seal:7.5rem;position:absolute;right:calc(-1*var(--s-5));top:calc(-1*var(--s-6))}
 [data-page="pricing"] #packages{max-width:none}
 @media (max-width:599.98px){
-[data-page="pricing"] .toc a{padding-block:var(--s-2)}
+[data-page="pricing"] .toc a{min-height:var(--tap);padding-block:var(--s-2)}
 [data-page="pricing"] .payplan-std{display:none}
 }
 @media (min-width:980px){
@@ -1577,6 +1577,15 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 /* Consulting: four ruled groups */
 [data-page="pricing"] :is(#consulting, #care) .section-head-split{align-items:start}
 [data-page="pricing"] .section-head .btn-row{margin-top:var(--s-5)}
+/* Below the split the prices come straight after each heading: the paragraph and its buttons follow them.
+   The header gives up its box so its two halves can be ordered with the section's other blocks. */
+@media (max-width:979.98px){
+[data-page="pricing"] :is(#consulting, #care)>.container{display:flex;flex-direction:column}
+[data-page="pricing"] :is(#consulting, #care) .section-head-split{display:contents}
+[data-page="pricing"] :is(#consulting, #care) .section-head-split>:first-child{margin-bottom:var(--stack)}
+[data-page="pricing"] :is(#consulting, #care) .section-head-split>:last-child{order:1;margin-top:var(--stack)}
+[data-page="pricing"] #care .card{order:2}
+}
 [data-page="pricing"] .price-groups{row-gap:var(--stack)}
 [data-page="pricing"] .bundle{display:grid;justify-items:center;gap:var(--s-6);padding-top:var(--s-6);border-top:var(--frame)}
 [data-page="pricing"] .bundle>*{width:min(100% - var(--s-3),var(--maxw-card))}
