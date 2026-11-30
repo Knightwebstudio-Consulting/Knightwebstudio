@@ -1,6 +1,7 @@
 <!-- Phones and tablets: the header button is hidden there, so this bar keeps
      a call and a booking one thumb-tap away. main.js shows it after the first
-     screen and hides it over the footer. -->
+     screen (from the first screen on /start/ and the town pages) and hides it
+     over the footer. -->
 <div class="mobile-cta" id="mobile-cta" hidden>
   <div class="mobile-cta-inner">
     <a class="btn" href="tel:+12252550837" aria-label="Call (225) 255-0837">

@@ -55,6 +55,8 @@
       a.href = SITE_CONFIG.bookingUrl;
       a.target = '_blank';
       a.rel = 'noopener';
+      // Said in the link's name, the way the hand-written outside links say it
+      a.insertAdjacentHTML('beforeend', '<span class="sr-only"> (opens in a new tab)</span>');
       a.addEventListener('click', function () { track('Book call'); });
     });
     document.querySelectorAll('.booking-only').forEach(function (el) { el.hidden = false; });
@@ -87,51 +89,72 @@
     if (svg) link.addEventListener('mouseenter', function () { playCrest(svg); });
   });
 
-  /* ---------- Theme toggle (remembers the choice) ---------- */
+  /* ---------- Theme toggle ----------
+     data-theme is "dark" or "light" only while a choice is saved. Otherwise it
+     stays "auto" and the stylesheet follows the device, also when the device
+     changes with the page open. The inline head script has already applied a
+     saved choice before first paint; this keeps the button's label and the
+     browser bar colour in step, and owns the click. */
   var root = document.documentElement;
   var themeToggle = document.getElementById('theme-toggle');
+  var deviceDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
+  function savedTheme() {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) { /* private mode */ }
+    return t === 'dark' || t === 'light' ? t : null;
+  }
+  // The choice in force on this page (null: none, the device decides), and the theme on screen
+  function chosenTheme() {
+    var t = root.getAttribute('data-theme');
+    return t === 'dark' || t === 'light' ? t : null;
+  }
+  function shownTheme() { return chosenTheme() || (deviceDark.matches ? 'dark' : 'light'); }
+
+  // choice: 'dark', 'light', or null to follow the device
+  function applyTheme(choice) {
+    root.setAttribute('data-theme', choice || 'auto');
     if (themeToggle) {
       themeToggle.setAttribute(
         'aria-label',
-        theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+        shownTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
       );
     }
-    // Browser chrome matches the paper (day) or the street after dark (night)
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#FFFFFF');
-  }
-
-  // The site is light first. A saved choice wins; otherwise a device set to
-  // dark gets the night theme. The inline head script has already set
-  // data-theme before first paint; this keeps the button label and the
-  // browser chrome colour in step with it.
-  var storedTheme = null;
-  try { storedTheme = localStorage.getItem('theme'); } catch (e) { /* private mode */ }
-
-  if (storedTheme === 'dark' || storedTheme === 'light') {
-    applyTheme(storedTheme);
-  } else {
-    applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+    // Browser chrome matches the paper (day) or the street after dark (night).
+    // Each page has two theme-color tags, one per device setting: a choice
+    // writes its colour into both, no choice gives each its own colour back.
+    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (meta) {
+      var t = choice || (/dark/.test(meta.media) ? 'dark' : 'light');
+      meta.setAttribute('content', t === 'dark' ? '#000000' : '#FFFFFF');
     });
   }
 
+  applyTheme(savedTheme());
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = shownTheme() === 'dark' ? 'light' : 'dark';
+      // Back on what the device asks for: forget the choice and follow the
+      // device again. Anything else is remembered and wins on later visits.
+      var follow = next === (deviceDark.matches ? 'dark' : 'light');
+      try {
+        if (follow) localStorage.removeItem('theme');
+        else localStorage.setItem('theme', next);
+      } catch (e) { /* private mode: the choice lasts for this page */ }
+      applyTheme(follow ? null : next);
+    });
+  }
+
+  // The device changed (sunset, a system setting) with the page open: the
+  // stylesheet has already followed unless a choice is saved; bring the label along.
+  var onDeviceTheme = function () { applyTheme(chosenTheme()); };
+  if (deviceDark.addEventListener) deviceDark.addEventListener('change', onDeviceTheme);
+  else if (deviceDark.addListener) deviceDark.addListener(onDeviceTheme);
+
   // A page restored from the back/forward cache keeps the theme it had when
-  // the visitor left; bring it in step with a choice made since.
+  // the visitor left; bring it in step with a choice made, or dropped, since.
   window.addEventListener('pageshow', function (e) {
-    if (!e.persisted) return;
-    var t = null;
-    try { t = localStorage.getItem('theme'); } catch (err) { /* private mode */ }
-    if (t === 'dark' || t === 'light') applyTheme(t);
+    if (e.persisted) applyTheme(savedTheme());
   });
 
   /* ---------- Phone menu ----------
@@ -267,7 +290,9 @@
   }
 
   /* ---------- Mobile sticky CTA ----------
-     Appears once the hero is behind you, and gets out of the way over the
+     Appears once the hero is behind you. On /start/ and the four town pages,
+     whose heads have no filled button on a phone, it is there from the first
+     screen. It gets out of the way over the
      contact section, the closing band (.kws-close, or .cta-band on an older
      page; both have their own booking button) and the footer, so it never
      covers what it points at. */
@@ -292,8 +317,9 @@
     }
 
     var ctaShown = false;
+    var ctaFromTop = /^(start|city)$/.test(document.body.getAttribute('data-page') || '');
     function updateCta() {
-      var past = window.scrollY > window.innerHeight * 0.6;
+      var past = ctaFromTop || window.scrollY > window.innerHeight * 0.6;
       var show = past && !nearForm && !(nav && nav.classList.contains('open'));
       if (show !== ctaShown) { ctaShown = show; mobileCta.classList.toggle('show', show); }
     }
@@ -322,7 +348,7 @@
     captchaRequested = true;
     captchaAskedAt = Date.now();
     // The widget is drawn for the theme in use when it loads
-    captchaSlot.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    captchaSlot.setAttribute('data-theme', shownTheme());
     var sc = document.createElement('script');
     sc.src = 'https://js.hcaptcha.com/1/api.js?recaptchacompat=off';
     sc.async = true; sc.defer = true;
@@ -464,8 +490,13 @@
     function clearFlag() {
       if (fieldsFlagged && !form.querySelector('.invalid')) { setStatus(''); fieldsFlagged = false; }
     }
+    // Leaving a field checks what was typed (a mistyped email shows early). An empty one is left alone until
+    // Send, so reading the form with Tab raises nothing; a field Send has already flagged is checked again.
     required.forEach(function (field) {
-      field.addEventListener('blur', function () { validateField(field); clearFlag(); });
+      field.addEventListener('blur', function () {
+        if (field.value.trim() || field.classList.contains('invalid')) validateField(field);
+        clearFlag();
+      });
       field.addEventListener('input', function () {
         if (field.classList.contains('invalid')) { validateField(field); clearFlag(); }
       });

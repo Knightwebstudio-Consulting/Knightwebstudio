@@ -1,5 +1,5 @@
 /* KnightWebstudio: the "quiet showroom" design system (Apple-inspired: white and light-grey tiles, black feature tiles,
-   one blue for everything pressable, system type).  The site's one stylesheet; DESIGN.md is its handbook.
+   one blue for everything pressable, system type).  The site's one stylesheet; README.md is its handbook.
    Tokens first; one line per colour holds both themes: var(--L, day) var(--D, night). Tone scopes re-point them.
    Phone first; breakpoints 380, 600, 760, 980, 1100, 1280.
 
@@ -43,19 +43,25 @@
   --brick: var(--L, #B64400) var(--D, #FF9F5A);
   --brick-tint: var(--L, #FBEDE4) var(--D, #3A2418);
   --board: var(--L, #000000) var(--D, #1D1D1F);
+  --board-edge: var(--L, transparent) var(--D, #48484A);   /* night only: a black tile on a dark band needs an edge */
   --footer: var(--L, #F5F5F7) var(--D, #161617);
   --focus: var(--L, #2C46C4) var(--D, #8FA5FF);
   --bezel: var(--L, #1D1D1F) var(--D, #3A3A3C);
   --shade: var(--L, rgba(0, 0, 0, .14)) var(--D, rgba(0, 0, 0, .6));
+  --photo-veil: var(--L, transparent) var(--D, rgba(0, 0, 0, .28));   /* night only: laid over a mood photo, never over a picture of real work */
   --glow-1: var(--L, #7C5CFF) var(--D, #8B6CFF);   /* violet */
   --glow-2: var(--L, #FF5C8A) var(--D, #FF6B96);   /* pink */
   --glow-3: var(--L, #FFB347) var(--D, #FFB347);   /* amber */
   --glow-4: var(--L, #2EC4B6) var(--D, #3DD6C8);   /* teal */
+  --mark-1: var(--L, #6A46FF) var(--D, #8B6CFF);   /* the headline phrase (.mark): the glow's hues as text, by day */
+  --mark-2: var(--L, #CC2460) var(--D, #FF6B96);   /* deep enough for 3:1 on the strongest glow, 4.5:1 on paper */
+  --mark-3: var(--L, #A05A00) var(--D, #FFB347);
   --tint-1: var(--L, #F3F0FF) var(--D, #1A1630);
   --tint-2: var(--L, #FFF0F4) var(--D, #2A1620);
   --tint-3: var(--L, #FFF6EA) var(--D, #2A1F12);
   --tint-4: var(--L, #EAFAF8) var(--D, #10262A);
   --glow-a: var(--L, .38) var(--D, .34);            /* how strong a page head's glow is */
+  --glow-b: var(--L, .34) var(--D, .22);            /* and a black tile's: its night ground is lighter, so the glow is less */
   --shadow-1: 0 2px 12px -4px var(--shade);
   --shadow-2: 0 10px 30px -14px var(--shade);
   --shadow-3: 0 24px 60px -24px var(--shade), 0 8px 20px -12px var(--shade);
@@ -70,6 +76,7 @@
   --fs-figure: clamp(5rem, 2rem + 13vw, 8rem);
   --fs-price: clamp(2.5rem, 2rem + 2vw, 3.5rem);
   --fs-h1: clamp(2.5rem, 10vw, 3.5rem);
+  --fs-h1-home: clamp(2rem, 9vw, 3.5rem);   /* the home headline below 600px: each of its two sentences keeps to one line from 360px */
   --fs-h2: clamp(2rem, 1.3rem + 3vw, 3rem);
   --fs-title: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
   --fs-h3: clamp(1.3125rem, 1.15rem + .6vw, 1.5625rem);
@@ -176,13 +183,14 @@ h4, .h4 { font-size: var(--fs-h4); line-height: 1.25; letter-spacing: -.008em; }
 .label { margin: 0 0 var(--s-3); color: var(--ink-3); }
 .lede { max-width: var(--measure); font-size: var(--fs-lede); line-height: 1.38; letter-spacing: .004em; color: var(--ink-3); }
 .fine, .help, .form-fine, .print-kind, .fig-credit { font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-3); }
-/* Short lines break evenly; running text does not end on one word */
-.btn, .faq-item summary, .tier-plan, .board-head p, .board-extras dd, .points span, .spec-price small { text-wrap: balance; }
-.lede, .section-sub, .kws-close-text, .faq-body, .prose p, .steps p { text-wrap: pretty; }
+/* Short lines and centred text break evenly, so a centred block never ends on a stub (a centred head's lede: section
+   05; the closing band's text: section 15); left-aligned running text does not end on one word */
+.btn, .faq-item summary, .tier-plan, .board-head p, .board-extras dd, .points span, .spec-price small, .svc-tile-line { text-wrap: balance; }
+.lede, .section-sub, .faq-body, .prose p, .steps p { text-wrap: pretty; }
 
 .mark { white-space: nowrap; color: var(--ink); }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .mark { background: linear-gradient(100deg, var(--glow-1), var(--glow-2) 45%, var(--glow-3) 80%, var(--glow-1)) 0 50% / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: kws-sheen 2.4s var(--ease-out) .3s both; }
+  .mark { background: linear-gradient(100deg, var(--mark-1), var(--mark-2) 45%, var(--mark-3) 80%, var(--mark-1)) 0 50% / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: kws-sheen 2.4s var(--ease-out) .3s both; }
 }
 @keyframes kws-sheen { from { background-position: 100% 50%; } to { background-position: 0 50%; } }
 
@@ -196,8 +204,9 @@ h4, .h4 { font-size: var(--fs-h4); line-height: 1.25; letter-spacing: -.008em; }
 .section:not(.section-sand) + .section:not(.section-sand), .section-sand + .section-sand { padding-top: 0; }
 
 .page-head { padding-top: var(--stack); }
-/* A soft glow behind the head: three blurred colour fields that drift slowly (still with reduced motion or paused) */
-:is(.page-head, [data-page="home"] .hero) { position: relative; isolation: isolate; overflow-x: clip; }
+/* A soft glow behind the head: three blurred colour fields that drift slowly (still with reduced motion or paused).
+   The head cuts it off at its own top edge and sides, so it never tints the header or the top strip above it */
+:is(.page-head, [data-page="home"] .hero) { position: relative; isolation: isolate; overflow-x: clip; clip-path: inset(0 0 calc(-1 * var(--sec))); }
 /* The glow moves by transform only (cheap): the gradients are soft on their own, so nothing is blurred live */
 :is(.page-head, [data-page="home"] .hero)::before {
   content: ""; position: absolute; inset: -18% -10% auto; z-index: -1; height: min(46rem, 120%); pointer-events: none;
@@ -214,11 +223,14 @@ h4, .h4 { font-size: var(--fs-h4); line-height: 1.25; letter-spacing: -.008em; }
   66% { transform: translate3d(-5%, 2%, 0) scale(.96) rotate(-2deg); }
   100% { transform: translate3d(3%, 4%, 0) scale(1.04) rotate(1deg); }
 }
+/* Caption grey is for plain grounds: on the glow it falls to 3.5:1 by day, so the words set straight on it take the body ink */
+:is(.page-head, [data-page="home"] .hero) :is(.eyebrow, .lede, .svc-crumbs, .svc-price span, .page-head-aside > :is(.label, .fine)) { color: var(--ink-2); }
 /* A page head without an object beside it is centred, like a product page (the city pages size their headline to the
    column, so they keep the left edge) */
 :not([data-page="city"]) > main .page-head > .container:not(.page-head-split) { text-align: center; }
 :not([data-page="city"]) > main .page-head > .container:not(.page-head-split) > :is(h1, .lede, .price-strip) { margin-inline: auto; }
 :not([data-page="city"]) > main .page-head > .container:not(.page-head-split) > :is(.btn-row, .price-strip) { justify-content: center; }
+:not([data-page="city"]) > main .page-head > .container:not(.page-head-split) > .lede, [data-page="home"] .hero .lede { text-wrap: balance; }
 .page-head h1 { max-width: 14em; margin-bottom: var(--s-5); }
 .page-head .btn-row { margin-top: var(--s-6); }
 .page-head .price-strip { margin-top: var(--s-5); }
@@ -340,26 +352,36 @@ a.price-strip .price-strip-note { color: var(--blue); text-decoration: underline
 @media (max-width: 379.98px) {
   .brand-name { font-size: var(--fs-md); } .brand, .header-inner, .header-actions { gap: var(--s-2); }
   /* Under 360px the crest and two gaps give way: one row on a 320px phone */
-  .site-header { --crest: clamp(2rem, 20vw - 2rem, 2.5rem); }
+  .site-header { --crest: clamp(1.5rem, 20vw - 2.75rem, 1.75rem); }
   .brand, .header-inner { column-gap: clamp(var(--s-1), 10vw - 1.75rem, var(--s-2)); }
 }
-/* A phone's top strip: the city, the round pause button where a page moves, the number. One line at every width */
+/* The top strip: the city, the number, and one line at every width. Its second phrase ("Clients everywhere", the long
+   one from 980px) is one unbreakable piece: where it does not fit (a phone under about 355px, enlarged text) it drops
+   to a second line, which is cut off, and the strip reads "Baton Rouge" and the number */
+.topbar-place > span { max-height: 1.5em; max-height: 1lh; overflow: hidden; }
+.topbar-remote, .topbar-long { white-space: nowrap; }
+.topbar-remote { display: inline-block; }
 @media (max-width: 599.98px) { .topbar-place svg, .topbar-state, .site-header .header-book { display: none; } }
 @media (max-width: 379.98px) { .topbar-tel .ico { display: none; } }
-/* The pause control (17), wherever shader.js shows it: in the top strip, a pill from 1100px and a round button below
-   it, and in the phone menu. Nobody has to scroll to the footer, or open the menu, to stop a page head's background */
-/* The page heads no longer move, so the strip stays quiet: the pause control lives in the menu and the footer */
+/* The pause control (17), wherever shader.js shows it. In the top strip from 760px it is the first stop after the skip
+   link, ahead of anything that moves (a page head's glow, the home clip): a quiet icon, with its words from 1100px.
+   A phone's strip has no room for it; there it is in the menu and the footer. A page head's glow is cut off at the head's top edge
+   (section 05), so the strip looks the same on every page */
 .topbar .kws-motion { display: none; }
-.topbar-tel { margin-left: auto; }
+@media (min-width: 760px) {
+  .topbar .kws-motion:not([hidden]) { display: inline-flex; margin-left: auto; border-color: transparent; background: none; color: var(--ink-2); font-size: var(--fs-label); font-weight: 400; }
+  .topbar .kws-motion:focus-visible { outline-offset: calc(-1 * var(--focus-w)); }
+}
 .nav-foot .kws-motion { place-self: center; }
 @media (max-width: 1099.98px) { .topbar .kws-motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 @media (min-width: 600px) { .topbar-more { display: inline; } .nav-foot { margin-top: var(--s-5); } }
-@media (min-width: 980px) { .topbar-long { display: inline; } .topbar-remote { display: none; } }
+@media (min-width: 980px) { .topbar-long { display: inline-block; } .topbar-remote { display: none; } }
 @media (min-width: 1280px) { .header-tel { display: inline-flex; } .header-actions { gap: var(--s-4); } }
 @media (hover: hover) {
   a:hover { color: var(--blue-deep); }
   .brand:hover, .nav-links a:hover, .header-tel:hover, .price-strip:hover { color: var(--ink); }
   .topbar-tel:hover, .header-tel:hover { text-decoration: underline; }
+  .topbar .kws-motion:hover { border-color: transparent; color: var(--ink); }
 }
 
 /* == 07 Buttons and small parts == */
@@ -376,6 +398,7 @@ a.price-strip .price-strip-note { color: var(--blue); text-decoration: underline
 .btn-quiet { min-height: var(--tap); padding: var(--s-2) var(--s-1); border-color: transparent; background: none; box-shadow: none; color: var(--blue); font-weight: 400; }
 .btn-lg, .kws-btn { min-height: 3rem; padding-inline: var(--s-6); font-size: var(--fs-body); }
 .btn-sm { min-height: 2.25rem; padding: var(--s-1) var(--s-4); font-size: var(--fs-label); }
+@media (max-width: 1099.98px) { .btn-sm { min-height: var(--tap); } }   /* touch widths: a full tap target; the 36px button is the desktop one */
 .btn-block { display: flex; width: 100%; }
 .btn[disabled], .field :disabled { opacity: .6; cursor: not-allowed; }
 .btn[aria-busy="true"] { cursor: progress; }
@@ -403,7 +426,7 @@ a.price-strip .price-strip-note { color: var(--blue); text-decoration: underline
 .card, .vig, .spec tr { padding: var(--pad); border-radius: var(--r-lg); box-shadow: var(--shadow-1); }
 .card { --well: var(--paper-3); }   /* a flat label on a card takes the darker well, as on a sand band */
 .board, .panel { position: relative; isolation: isolate; padding: var(--pad-lg); border-radius: var(--r-xl); }
-:is(.board, .panel.on-blue) { border: 0; box-shadow: var(--shadow-3); }
+:is(.board, .panel.on-blue) { border: 0; box-shadow: inset 0 0 0 var(--hair) var(--board-edge), var(--shadow-3); }
 :is(.board, .panel.on-blue)::before { content: none; }
 
 .ticks { --tick: 1.25rem; list-style: none; display: grid; gap: var(--s-3); }
@@ -689,10 +712,11 @@ a.price-strip .price-strip-note { color: var(--blue); text-decoration: underline
 .bizcard-name span { display: block; margin-top: var(--s-1); color: var(--ink-3); }
 .bizcard-lines { list-style: none; }
 .bizcard-lines :is(a, span) { display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--tap); color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.bizcard-lines a { color: var(--blue); }   /* the phone and the email can be pressed; the place line cannot */
 .bizcard-lines .ico { color: var(--ink-3); }
 /* A phone's card tightens its top row; the tagline stays on one line */
 @media (max-width: 599.98px) { .bizcard { --crest: 2rem; } .bizcard-top { gap: var(--s-2); } .bizcard-top span { letter-spacing: 0; word-spacing: -.1em; } }
-@media (hover: hover) { .bizcard-lines a:hover { color: var(--blue); text-decoration: underline; } }
+@media (hover: hover) { .bizcard-lines a:hover { color: var(--blue-deep); text-decoration: underline; } }
 
 /* == 13 Mocks and figures == */
 /* Nothing in a mock is blue: blue is for things you can press */
@@ -764,6 +788,7 @@ a.price-strip .price-strip-note { color: var(--blue); text-decoration: underline
 :is(.notice-meta, .cal-log) .ico { color: var(--brick); stroke-width: 2.6; }
 .cal-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); padding-bottom: var(--s-3); font-size: var(--fs-sm); }
 .cal-head span { color: var(--ink-3); font-size: var(--fs-cap); font-weight: 600; }
+.cal-head .flag { color: var(--ink-2); }   /* the "Example" flag keeps its own ink on its own fill */
 .cal-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-2); }
 .cal-day { display: grid; gap: var(--s-2); }
 .cal-day span, .lead-src { color: var(--ink-3); font-size: var(--fs-cap); letter-spacing: .08em; }
@@ -862,12 +887,12 @@ fieldset.field { display: block; }
 @media (min-width: 600px) { .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* == 15 Closing band == */
-/* The kit's band on .on-blue: kws-close (statement), --strip, --card (its .kws-appt is in motion.css). Markup: DESIGN.md */
+/* The kit's band on .on-blue: kws-close (statement), --strip, --card (its .kws-appt is in motion.css). Markup: README.md, "Motion kit" */
 .kws-close{--_i:var(--ink);--_g:var(--board);--_au:var(--gold);--_d:color-mix(in oklab,var(--_g),black 28%);--_x:center;--_t:clamp(2.375rem,1.1rem + 5.4vw,4.75rem);position:relative;padding:var(--_p,var(--sec)) 0;background:var(--_g);color:var(--ink-2);font-family:var(--font-text);text-align:var(--_x);overflow-wrap:anywhere}
 .kws-close[class]{background-image:none}
 .kws-close::before{content:none}
 .kws-close{isolation:isolate;overflow:hidden}
-.kws-close::after{content:"";position:absolute;inset:-30% -15%;z-index:-1;pointer-events:none;background:radial-gradient(38% 55% at 20% 30%,var(--glow-1),transparent 100%),radial-gradient(36% 50% at 82% 35%,var(--glow-2),transparent 100%),radial-gradient(42% 58% at 55% 95%,var(--glow-4),transparent 100%);opacity:.34;animation:kws-aurora 26s ease-in-out infinite alternate-reverse}
+.kws-close::after{content:"";position:absolute;inset:-30% -15%;z-index:-1;pointer-events:none;background:radial-gradient(38% 55% at 20% 30%,var(--glow-1),transparent 100%),radial-gradient(36% 50% at 82% 35%,var(--glow-2),transparent 100%),radial-gradient(42% 58% at 55% 95%,var(--glow-4),transparent 100%);opacity:var(--glow-b);animation:kws-aurora 26s ease-in-out infinite alternate-reverse}
 .kws-close :where(h2,p){margin:0}
 .kws-close-in{display:grid;gap:20px clamp(32px,5vw,80px);width:min(100% - 2*var(--gutter),var(--maxw));margin:0 auto}
 .kws-close-title,.kws-close-tel a:any-link{color:var(--_i);font:600 var(--fs-h3)/1.06 var(--font-display);letter-spacing:-.015em}
@@ -889,9 +914,15 @@ fieldset.field { display: block; }
 
 @media (hover:hover){.kws-close-tel a:hover{text-decoration:underline}}
 @media print{.kws-close{display:none}}
-/* Site rule: on a phone the card layout is as short as the strip; the card (the sentence says what it says) gives way
-   to its button, which takes the band's tone */
-@media (max-width:599.98px){.kws-close--card{--_p:clamp(40px,5vw,72px)}.kws-close--card .kws-appt{display:contents}.kws-close--card .kws-appt>:not(.kws-btn){display:none}.kws-close--card .kws-appt>.kws-btn{margin:0}}
+/* Site rule: running text on the band's glow takes the body ink (caption grey fell to 3.6:1 at night), and is balanced
+   wherever the band is centred: every layout but the card from 600px, whose text is left-aligned */
+.kws-close :is(.kws-close-text,.fine){color:var(--ink-2)}
+.kws-close-text{text-wrap:balance}
+@media (min-width:600px){.kws-close--card .kws-close-text{text-wrap:pretty}}
+/* Site rule: on a phone the card layout is the strip (centred, its headline size, its button spacing); the card (the
+   sentence says what it says) gives way to its button, which takes the band's tone. The card is .on-paper, so its
+   tokens are switched to their night side there: the same values .on-blue gives the band */
+@media (max-width:599.98px){.kws-close--card{--_p:clamp(40px,5vw,72px);--_x:center;--_t:clamp(2rem,1.3rem + 3vw,3rem)}.kws-close--card .kws-appt{display:contents;--L: ;--D:initial;color-scheme:dark}.kws-close--card .kws-appt>:not(.kws-btn){display:none}.kws-close--card .kws-appt>.kws-btn{margin:0 0 calc(-1*var(--s-2))}}
 
 /* == 16 Footer and the phone's sticky bar == */
 /* The kit's footer (kws-foot, --slim) and the town at night (kws-skyline): the sky glows only where the pause control
@@ -907,7 +938,8 @@ fieldset.field { display: block; }
 .kws-foot-grid::before{grid-column:1/-1}
 .kws-foot-who,.kws-foot-call{order:-1}
 .kws-foot-who{display:grid;grid-template-columns:auto 1fr;align-content:start;align-items:center;gap:12px 16px}
-.kws-foot-logo{display:flex;align-items:center;gap:12px;font-size:1.1rem}
+/* The crest is 2rem; its link is a full tap target around it, and the margin gives the extra room back so nothing moves */
+.kws-foot-logo{display:flex;align-items:center;gap:12px;padding:calc((var(--tap) - 2rem)/2);margin:calc((2rem - var(--tap))/2);font-size:1.1rem}
 .kws-foot-logo>:is(svg,img){flex:none;width:2rem;height:2rem}
 .kws-foot-what{grid-column:1/-1;max-width:27em}
 .kws-foot-logo,.kws-foot-tel,.kws-foot-bye{font-family:var(--font-display);font-weight:600;letter-spacing:-.015em}
@@ -921,6 +953,7 @@ fieldset.field { display: block; }
 .kws-foot .kws-foot-tel{min-height:44px;color:var(--ink);font-size:var(--fs-h4);line-height:1.1}
 .kws-foot-mail{font-size:var(--fs-label);font-weight:400}
 .kws-foot .kws-btn{min-height:36px;margin-top:8px;padding:0 16px;font-size:var(--fs-label)}
+@media (max-width:1099.98px){.kws-foot .kws-btn{min-height:var(--tap)}}
 .kws-foot-grid+*{margin-top:var(--_s);padding-top:24px;border-top:var(--_l)}
 .kws-foot-end{display:grid;gap:4px 24px;padding-bottom:16px}
 .kws-foot-links{display:flex;flex-wrap:wrap;gap:0 24px}
@@ -957,7 +990,7 @@ fieldset.field { display: block; }
   .mobile-cta .btn-primary { flex: 1; min-width: 0; gap: 0; }
   .mobile-cta .btn-primary span { white-space: pre; font-weight: 600; }
 }
-@media (max-width: 379.98px) { .mobile-cta .btn-primary span { display: none; } }
+@media (max-width: 379.98px) { .mobile-cta .btn-primary span:not(.sr-only) { display: none; } }
 /* A window under 300px tall (a laptop at 400%): header and phone bar let go, so the reader keeps the window; the header
    stays relative, so the phone menu still opens above the page. Phones held sideways are taller and keep both */
 @media (max-height: 300px) {
@@ -1002,7 +1035,7 @@ fieldset.field { display: block; }
 :is(.print-img, .case .browser, .devices-lid) { overflow: hidden; }
 
 /* The kit's pause control (shader.js sets html[data-motion="off"] and remembers it) and the backgrounds' still layer */
-.kws-motion{display:inline-flex;align-items:center;box-sizing:border-box;min-width:var(--tap);min-height:var(--tap);margin:0;padding:0;border:1.5px solid var(--line-2);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:600 var(--fs-sm)/1 var(--font-text);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--t-fast),border-color var(--t-fast)}
+.kws-motion{display:inline-flex;align-items:center;box-sizing:border-box;min-width:var(--tap);min-height:var(--tap);margin:0;padding:0;border:1.5px solid var(--ctl);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:600 var(--fs-sm)/1 var(--font-text);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--t-fast),border-color var(--t-fast)}
 .kws-motion svg{width:18px;height:18px;margin-inline:11.5px;fill:currentColor;stroke:none}
 .kws-motion-label{margin-inline:-4px var(--s-4)}
 .kws-motion[hidden],.kws-motion .kws-play,[data-motion=off] .kws-motion .kws-pause{display:none}
@@ -1028,6 +1061,13 @@ fieldset.field { display: block; }
 [data-motion=off] .kws-shader::before,[data-motion=off] .kws-shader canvas{transition:none}
 /* Gold only on blue: the light behind a carousel's item in focus (the kit's --glow, gilt by default) is the card's */
 :root :is(.kws-arc,.kws-spot){--glow:var(--card)}
+/* Numerals are grey here and brick is kept for "notice this" (README section 4), in the kit's components too: the
+   folders' step numbers and the cylinder cards' */
+:root :is(.kws-folder-no,.kws-cyl-tag b){color:var(--ink-3)}
+/* A control drawn as an outline takes the control colour, 3:1 or better, never the hairline: the pause control above,
+   the cylinder's arrows, and the folder stack's tabs while they are separate buttons (a stack under 600px wide) */
+:root .kws-cyl-nav{--_l:var(--ctl)}
+@container (max-width:599.98px){.kws-tabs{--kws-e:var(--hair) solid var(--ctl)}}
 
 /* The crest builds once a visit, and on hover */
 .crest .facet { transform-box: fill-box; transform-origin: center; }
@@ -1072,6 +1112,8 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 }
 
 @media print {
+  /* Paper is always the day theme: every token goes back to its day value, then the overrides below apply */
+  :root:not([data-theme="light"]) { --L: initial; --D: ; color-scheme: light; }
   .topbar, .mobile-cta, .skip-link { display: none; }
   /* The header heads page one: crest, name and phone number, no menu or buttons */
   .site-header { position: static; box-shadow: none; }
@@ -1094,6 +1136,13 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="home"] .hero { padding-block: var(--s-8) 0; text-align: center; overflow: hidden; }
 [data-page="home"] .hero-in { display: grid; justify-items: center; }
 [data-page="home"] .hero .lede { margin: var(--s-4) auto 0; max-width: 26em; }
+/* On a phone the headline is two lines, a sentence each, and the place line is left to the top strip, which already
+   says it: that brings the laptop onto the first screen */
+@media (max-width: 599.98px) {
+  [data-page="home"] .hero h1 { font-size: var(--fs-h1-home); }
+  [data-page="home"] .hero h1 .l { display: block; }
+  [data-page="home"] .hero .eyebrow { display: none; }
+}
 [data-page="home"] .hero .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-6); }
 [data-page="home"] .hero-device { width: min(100%, 54rem); margin-top: var(--s-8); }
 [data-page="home"] .hero-device .devices { width: 100%; }
@@ -1104,9 +1153,9 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="home"] .door:nth-child(1) { background: linear-gradient(170deg, var(--tint-1), var(--paper-2) 70%); }
 [data-page="home"] .door:nth-child(3) { background: linear-gradient(170deg, var(--tint-3), var(--paper-2) 70%); }
 [data-page="home"] .door.on-blue { position: relative; isolation: isolate; background: var(--board); }
-[data-page="home"] .door.on-blue::before { content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none; background: radial-gradient(50% 45% at 30% 20%, var(--glow-1), transparent 100%), radial-gradient(45% 40% at 75% 35%, var(--glow-2), transparent 100%); opacity: .38; animation: kws-aurora 20s ease-in-out infinite alternate; }
+[data-page="home"] .door.on-blue::before { content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none; background: radial-gradient(50% 45% at 30% 20%, var(--glow-1), transparent 100%), radial-gradient(45% 40% at 75% 35%, var(--glow-2), transparent 100%); opacity: var(--glow-b); animation: kws-aurora 20s ease-in-out infinite alternate; }
+[data-page="home"] .door.on-blue .eyebrow { color: var(--ink-2); }   /* the label sits on the glow, so it takes the stronger grey */
 [data-page="home"] h1 .mark { white-space: normal; }
-[data-page="home"] .door-glyph { stroke: var(--glow-3); }
 [data-page="home"] .door .eyebrow { margin-bottom: var(--s-2); }
 [data-page="home"] .door-title { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.1; }
 [data-page="home"] .door .more-link { margin-top: var(--s-2); }
@@ -1115,10 +1164,15 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="home"] .door-phone { --phone-w: 15rem; margin-bottom: calc(-1 * var(--s-7)); }
 [data-page="home"] .door-phone .phone-frame { border-bottom-width: 0; }
 [data-page="home"] .door-phone .thread { padding-bottom: var(--s-8); }
-[data-page="home"] .door-glyph { width: 7rem; height: 7rem; margin-bottom: var(--s-8); fill: none; stroke: var(--ink-3); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+[data-page="home"] .door-mock { width: min(100% + var(--gutter), 22rem); margin-bottom: calc(-1 * var(--s-2)); padding-bottom: var(--s-7); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; text-align: left; }
 @media (min-width: 980px) {
   [data-page="home"] .doors-list { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: var(--s-3); }
   [data-page="home"] .door { min-height: 32rem; }
+  /* The three doors share their rows (eyebrow, title, link, object), so the links sit on one line however the titles wrap */
+  @supports (grid-template-rows: subgrid) {
+    [data-page="home"] .doors-list { grid-template-rows: auto auto auto 1fr; }
+    [data-page="home"] .door { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; justify-items: center; align-items: start; }
+  }
 }
 
 /* One photo tile under the doors (a licensed stock scene, README "Stock photos and clips"): a light-grey tile like the
@@ -1128,7 +1182,8 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="home"] .plan-tile .eyebrow { margin-bottom: var(--s-2); }
 [data-page="home"] .plan-title { max-width: 13em; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.1; }
 [data-page="home"] .plan-tile .more-link { margin-top: var(--s-2); }
-[data-page="home"] .plan-photo { display: block; overflow: hidden; }
+[data-page="home"] .plan-photo { display: block; position: relative; overflow: hidden; }
+[data-page="home"] .plan-photo::after { content: ""; position: absolute; inset: 0; background: var(--photo-veil); pointer-events: none; }
 [data-page="home"] .plan-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 @media (min-width: 760px) {
   [data-page="home"] .plan-tile { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
@@ -1148,20 +1203,25 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 
 /* The hub: one tile per service, by family; every tile opens that service's own page (20b) */
 [data-page="services"] .svc-tiles { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
-[data-page="services"] .svc-tile { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); min-height: 16rem; padding: var(--s-7) var(--pad) var(--s-6); border-radius: var(--r-lg); background: var(--paper-2); text-align: center; }
-[data-page="services"] .section-sand .svc-tile { background: var(--card); }
+/* A tile ends on the colour its band is not: grey on a white band, white on a grey band. A family sets only its tint, so re-ordering the bands cannot hide a tile. */
+[data-page="services"] .svc-tile { --tile-end: var(--paper-2); position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--s-2); min-height: 16rem; padding: var(--s-7) var(--pad) calc(var(--s-6) - var(--s-3)); border-radius: var(--r-lg); background: linear-gradient(165deg, var(--tile-tint, var(--tile-end)), var(--tile-end) 75%); text-align: center; }
+[data-page="services"] .section-sand .svc-tile { --tile-end: var(--card); }
 /* Each family has its own tint and icon colour */
-[data-page="services"] #build .svc-tile { --fam: var(--glow-1); background: linear-gradient(165deg, var(--tint-1), var(--paper-2) 75%); }
-[data-page="services"] #keep .svc-tile { --fam: var(--glow-4); background: linear-gradient(165deg, var(--tint-4), var(--card) 75%); }
-[data-page="services"] #win .svc-tile { --fam: var(--glow-2); background: linear-gradient(165deg, var(--tint-2), var(--paper-2) 75%); }
-[data-page="services"] #grow .svc-tile { --fam: var(--glow-3); background: linear-gradient(165deg, var(--tint-3), var(--card) 75%); }
+[data-page="services"] #build .svc-tile { --fam: var(--glow-1); --tile-tint: var(--tint-1); }
+[data-page="services"] #keep .svc-tile { --fam: var(--glow-4); --tile-tint: var(--tint-4); }
+[data-page="services"] #win .svc-tile { --fam: var(--glow-2); --tile-tint: var(--tint-2); }
+[data-page="services"] #grow .svc-tile { --fam: var(--glow-3); --tile-tint: var(--tint-3); }
 [data-page="services"] .svc-tile { transition: translate var(--t) var(--ease), box-shadow var(--t) var(--ease); }
 @media (hover: hover) { [data-page="services"] .svc-tile:hover { translate: 0 calc(-1 * var(--s-1)); box-shadow: var(--shadow-3); } }
 [data-page="services"] .svc-tile-ico { width: 2.5rem; height: 2.5rem; margin-bottom: var(--s-2); fill: none; stroke: var(--fam, var(--ink)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 [data-page="services"] .svc-tile h3 { font-size: var(--fs-title); }
 [data-page="services"] .svc-tile-line { max-width: 24em; margin: 0; color: var(--ink-3); }
 [data-page="services"] .svc-tile-price { margin: auto 0 0; padding-top: var(--s-3); color: var(--ink); font: 600 var(--fs-h4)/1.2 var(--font-display); }
-[data-page="services"] .svc-tile .more-link { padding-block: var(--s-2) 0; }
+/* The whole tile is the link: its face is the link's own ::after, so the name stays "Learn more about ..." and no control sits inside another. The link itself is a full tap high; the tile's bottom padding gives that room back. */
+[data-page="services"] .svc-tile .more-link { padding-block: var(--s-2) var(--s-3); }
+[data-page="services"] .svc-tile .more-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); }
+[data-page="services"] .svc-tile .more-link:focus-visible { outline: none; }
+[data-page="services"] .svc-tile .more-link:focus-visible::after { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-off); }
 @media (min-width: 760px) { [data-page="services"] .svc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) {
   [data-page="services"] .svc-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1175,7 +1235,9 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 /* One page per service: the head with its price, why it matters, what's included, the tiers where there are some,
    how it works, the details, related services, the closing band. Shared parts throughout */
 [data-page="service"] .svc-crumbs { margin-bottom: var(--s-5); color: var(--ink-3); font-size: var(--fs-label); }
-[data-page="service"] .svc-crumbs a { text-decoration: none; }
+/* The way up from a service page: a full tap target (the negative margin keeps the line where it was), underlined so
+   it is not told from the grey words beside it by colour alone */
+[data-page="service"] .svc-crumbs a { display: inline-flex; align-items: center; min-height: var(--tap); margin-block: calc((1.5em - var(--tap)) / 2); text-decoration: underline; text-decoration-thickness: var(--hair); text-underline-offset: .25em; }
 [data-page="service"] .svc-price { display: grid; justify-items: center; gap: var(--s-1); margin: var(--s-5) 0 0; }
 [data-page="service"] .svc-price b { color: var(--ink); font: 600 var(--fs-title)/1.1 var(--font-display); letter-spacing: -.015em; }
 [data-page="service"] .svc-price span { color: var(--ink-3); font-size: var(--fs-sm); }
@@ -1192,19 +1254,20 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
   [data-page="service"] .svc-why-fig :is(h2, .svc-why-text) { margin-inline: 0; }
 }
 
-/* The picture beside "Why it matters": real work on devices, or a labelled illustration (.mock and the shared mocks) */
+/* The picture beside "Why it matters": real work on devices, or a labelled illustration (.mock and the shared mocks).
+   The monthly-report mock (.mock, .mock-head, .mock-checks) also stands in the home page's Partnership door */
 [data-page="service"] .svc-fig .devices { width: 100%; }
 [data-page="service"] .svc-fig :is(.cal, .leads, .mock) { width: min(100%, 24rem); text-align: left; }
-[data-page="service"] .cal-head .flag, [data-page="service"] .mock-head .flag { font-weight: 600; }
+[data-page="service"] .cal-head .flag, :is([data-page="service"], [data-page="home"]) .mock-head .flag { font-weight: 600; }
 [data-page="service"] .svc-notices { display: grid; justify-items: center; gap: var(--s-3); width: min(100%, 20rem); }
 [data-page="service"] .svc-notices .notice { width: 100%; text-align: left; }
-[data-page="service"] .mock { display: grid; gap: var(--s-4); padding: var(--s-5); border: var(--hair) solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--shadow-3); }
-[data-page="service"] .mock p { margin: 0; }
-[data-page="service"] .mock-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); color: var(--ink); font-size: var(--fs-sm); }
-[data-page="service"] .mock-checks { list-style: none; display: grid; gap: 0; }
-[data-page="service"] .mock-checks li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); padding-block: var(--s-3); border-top: var(--seam); color: var(--ink); font-size: var(--fs-sm); }
-[data-page="service"] .mock-checks .ico { color: var(--ink-3); stroke-width: 2.4; }
-[data-page="service"] .mock-checks small { color: var(--ink-3); font-size: var(--fs-label); text-align: right; }
+:is([data-page="service"], [data-page="home"]) .mock { display: grid; gap: var(--s-4); padding: var(--s-5); border: var(--hair) solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--shadow-3); }
+:is([data-page="service"], [data-page="home"]) .mock p { margin: 0; }
+:is([data-page="service"], [data-page="home"]) .mock-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); color: var(--ink); font-size: var(--fs-sm); }
+:is([data-page="service"], [data-page="home"]) .mock-checks { list-style: none; display: grid; gap: 0; }
+:is([data-page="service"], [data-page="home"]) .mock-checks li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: var(--s-3); padding-block: var(--s-3); border-top: var(--seam); color: var(--ink); font-size: var(--fs-sm); }
+:is([data-page="service"], [data-page="home"]) .mock-checks .ico { color: var(--ink-3); stroke-width: 2.4; }
+:is([data-page="service"], [data-page="home"]) .mock-checks small { color: var(--ink-3); font-size: var(--fs-label); text-align: right; }
 [data-page="service"] .mock-logo { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-5); border-radius: var(--r-md); background: var(--paper-2); }
 [data-page="service"] .mock-mark { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--r-md); background: var(--ink); color: var(--paper); font: 700 var(--fs-h4)/1 var(--font-display); letter-spacing: -.03em; }
 [data-page="service"] .mock-word { color: var(--ink); font: 600 var(--fs-title)/1 var(--font-display); letter-spacing: -.02em; }
@@ -1240,17 +1303,51 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 @media (min-width: 1100px) { [data-page="service"] .svc-grid { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); } }
 
 [data-page="service"] .svc-tiers { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
-[data-page="service"] .svc-tier { display: flex; flex-direction: column; gap: var(--s-2); }
+[data-page="service"] .svc-tier { position: relative; display: flex; flex-direction: column; gap: var(--s-2); }
 [data-page="service"] .svc-tier p { margin: 0; }
 [data-page="service"] .svc-tier-pop { border-color: var(--ink); }
+/* "Most popular" is a tab on the card's top edge, as on /pricing/ */
+[data-page="service"] .svc-tier .popular { position: absolute; left: var(--pad); top: 0; translate: 0 -50%; }
 [data-page="service"] .svc-tier-name { color: var(--ink); font-weight: 600; }
-[data-page="service"] .svc-tier-price { color: var(--ink); font: 600 var(--fs-price)/1 var(--font-display); letter-spacing: -.025em; }
+[data-page="service"] .svc-tier-price { color: var(--ink); font: 600 var(--fs-price)/1 var(--font-display); letter-spacing: -.025em; white-space: nowrap; }
 [data-page="service"] .svc-tier-plan { color: var(--ink-3); font-size: var(--fs-label); }
 [data-page="service"] .svc-tier-what { color: var(--ink-2); font-size: var(--fs-sm); }
-[data-page="service"] .svc-tier-spec { display: grid; gap: var(--s-3); margin: var(--s-2) 0 var(--s-4); padding-top: var(--s-4); border-top: var(--seam); }
+[data-page="service"] .svc-tier-spec { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s-3); margin: var(--s-2) 0 var(--s-4); padding-top: var(--s-4); border-top: var(--seam); }
 [data-page="service"] .svc-tier-spec dt { color: var(--ink-3); font-size: var(--fs-label); }
 [data-page="service"] .svc-tier-spec dd { margin: 0; color: var(--ink); font-size: var(--fs-sm); line-height: 1.45; }
-[data-page="service"] .svc-tier .btn { align-self: flex-start; margin-top: auto; }
+[data-page="service"] .svc-tier .btn { margin-top: auto; padding-inline: var(--s-3); }   /* the standard button, the card's full width (.btn-block); the side padding only sets where a long label wraps */
+/* Cards compared side by side share their row lines: name, price, payment line, description, the facts, then the button.
+   Rows are spaced by margins, not gaps, so a row no card uses (the payment line on the monthly plans) takes no room. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 760px) {
+    [data-page="service"] .svc-tiers { --rows: 6; row-gap: 0; margin-bottom: calc(-1 * var(--gap)); }
+    [data-page="service"] .svc-tier { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span var(--rows); grid-template-rows: subgrid; gap: 0; margin-bottom: var(--gap); }
+    [data-page="service"] .svc-tier-name { grid-row: 1; }
+    [data-page="service"] .svc-tier-price { grid-row: 2; }
+    [data-page="service"] .svc-tier-plan { grid-row: 3; }
+    [data-page="service"] .svc-tier-what { grid-row: 4; }
+    [data-page="service"] .svc-tier-spec { grid-row: 5 / -2; margin-top: var(--s-4); }
+    [data-page="service"] .svc-tier .btn { grid-row: -2; }
+    [data-page="service"] .svc-tier :is(.svc-tier-price, .svc-tier-plan, .svc-tier-what, .btn) { margin-top: var(--s-2); }
+  }
+}
+/* .svc-tiers-rows: every card lists the same facts in the same order (the website packages), so each fact shares a row too.
+   The row count follows the longest list (up to 8 facts), so no number is kept in the HTML. */
+@supports (grid-template-rows: subgrid) and selector(:has(a)) {
+  @media (min-width: 760px) {
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(2)) { --rows: 7; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(3)) { --rows: 8; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(4)) { --rows: 9; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(5)) { --rows: 10; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(6)) { --rows: 11; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(7)) { --rows: 12; }
+    [data-page="service"] .svc-tiers-rows:has(.svc-tier-spec > :nth-child(8)) { --rows: 13; }
+    [data-page="service"] .svc-tiers-rows .svc-tier-spec { grid-template-rows: subgrid; gap: 0; }
+    [data-page="service"] .svc-tiers-rows .svc-tier-spec > div + div { margin-top: var(--s-3); }
+  }
+}
+/* Three and four cards across are narrow just above 1100px: the price steps down a size there, and never breaks in two */
+@media (min-width: 1100px) and (max-width: 1279.98px) { [data-page="service"] .svc-tier-price { font-size: var(--fs-h2); } }
 [data-page="service"] .svc-receipt { margin-inline: auto; }
 @media (min-width: 760px) { [data-page="service"] .svc-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { [data-page="service"] .svc-tiers { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); } }
@@ -1273,10 +1370,11 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 
 /* == 21 Consulting: [data-page="consulting"], /consulting/ == */
 /* The clip under the page head (a licensed stock scene, README "Stock photos and clips"): wide on a desktop, closer on a phone */
-[data-page="consulting"] .head-film { width: min(100%, 64rem); margin: var(--stack) auto 0; overflow: hidden; border-radius: var(--r-xl); background: var(--paper-3); box-shadow: var(--shadow-3); }
+[data-page="consulting"] .head-film { position: relative; width: min(100%, 64rem); margin: var(--stack) auto 0; overflow: hidden; border-radius: var(--r-xl); background: var(--paper-3); box-shadow: var(--shadow-3); }
+[data-page="consulting"] .head-film::after { content: ""; position: absolute; inset: 0; background: var(--photo-veil); pointer-events: none; }
 [data-page="consulting"] .head-film video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 58% 60%; }
 @media (min-width: 760px) { [data-page="consulting"] .head-film video { aspect-ratio: 21 / 9; } }
-/* Consulting. The calculator is the canonical one from DESIGN.md ("Calculator"): keep its markup and ids */
+/* Consulting. The calculator is the canonical one from README.md ("5a. Consulting page and calculator"): keep its markup and ids */
 
 /* Calculator: number fields on the left, the estimate as a receipt on the right */
 [data-page="consulting"] .calc, [data-page="consulting"] .calc-inputs { display: grid; gap: var(--s-5) var(--gap); align-items: start; }
@@ -1464,7 +1562,7 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="pricing"] .toc-seal{--seal:7.5rem;position:absolute;right:calc(-1*var(--s-5));top:calc(-1*var(--s-6))}
 [data-page="pricing"] #packages{max-width:none}
 @media (max-width:599.98px){
-[data-page="pricing"] .toc a{padding-block:var(--s-2)}
+[data-page="pricing"] .toc a{min-height:var(--tap);padding-block:var(--s-2)}
 [data-page="pricing"] .payplan-std{display:none}
 }
 @media (min-width:980px){
@@ -1479,11 +1577,21 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 /* Consulting: four ruled groups */
 [data-page="pricing"] :is(#consulting, #care) .section-head-split{align-items:start}
 [data-page="pricing"] .section-head .btn-row{margin-top:var(--s-5)}
+/* Below the split the prices come straight after each heading: the paragraph and its buttons follow them.
+   The header gives up its box so its two halves can be ordered with the section's other blocks. */
+@media (max-width:979.98px){
+[data-page="pricing"] :is(#consulting, #care)>.container{display:flex;flex-direction:column}
+[data-page="pricing"] :is(#consulting, #care) .section-head-split{display:contents}
+[data-page="pricing"] :is(#consulting, #care) .section-head-split>:first-child{margin-bottom:var(--stack)}
+[data-page="pricing"] :is(#consulting, #care) .section-head-split>:last-child{order:1;margin-top:var(--stack)}
+[data-page="pricing"] #care .card{order:2}
+}
 [data-page="pricing"] .price-groups{row-gap:var(--stack)}
 [data-page="pricing"] .bundle{display:grid;justify-items:center;gap:var(--s-6);padding-top:var(--s-6);border-top:var(--frame)}
 [data-page="pricing"] .bundle>*{width:min(100% - var(--s-3),var(--maxw-card))}
 
 /* Care plans */
+[data-page="pricing"] #care .fine{max-width:var(--measure)}
 [data-page="pricing"] .card :is(.ticks,.btn-row){justify-self:stretch;column-gap:var(--gap)}
 @media (min-width:760px){
 [data-page="pricing"] .price-groups>:nth-child(2){grid-area:2/1}
@@ -1549,7 +1657,7 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 
 /* The three projects: one link a row */
 [data-page="about"] .projects a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--s-1) var(--s-3);min-height:var(--btn-h);padding:var(--s-3) 0;border-bottom:var(--edge);color:var(--ink);text-decoration:none}
-[data-page="about"] .project-name{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:.25em}
+[data-page="about"] .project-name{color:var(--blue);text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:.25em}
 [data-page="about"] .project-kind{grid-area:2/1/auto/-1;color:var(--ink-2);font-size:var(--fs-sm);line-height:1.45}
 [data-page="about"] .projects .ico{grid-area:1/2;align-self:center;color:var(--blue);transition:var(--move)}
 [data-page="about"] .projects a:active .project-name{color:var(--blue-deep)}
@@ -1577,19 +1685,21 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="about"] .terms>li{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (hover: hover){
-[data-page="about"] .projects a:hover .project-name{color:var(--blue)}
+[data-page="about"] .projects a:hover .project-name{color:var(--blue-deep)}
 [data-page="about"] .projects a:hover .ico{transform:translate(var(--s-0),calc(-1*var(--s-0)))}
 }
 
 /* == 27 City pages: [data-page="city"], the four /web-design-<town>/ pages == */
 /* The four town pages: what they add to the shared parts */
 
-/* Head: the town's name fills the column (--em on the h1 is its measured width in em, plus 3% air); the brush paints in once */
+/* Head: the town's name is the h1 size, the lines round it the title size, all on one 1.2 line so the space over and under the name is the same.
+   --em on the h1 is the name's measured width in em, plus 3% air: on a very narrow phone the name shrinks to stay on one line.
+   The name's colour is clipped to its box, so the box carries room under the baseline for the tails of g, p and y */
 [data-page="city"] .city-title { max-width: none; container-type: inline-size; }
 [data-page="city"] .city-title > span { display: block; font-size: var(--fs-title); line-height: 1.2; letter-spacing: -.015em; }
-[data-page="city"] .city-title > .city-name { margin-bottom: .24em; font-size: var(--fs-h1); line-height: 1; letter-spacing: -.03em; }
-@supports (width: 1cqi) { [data-page="city"] .city-title > .city-name { font-size: min(var(--fs-figure), calc(100cqi / var(--em))); } }
-[data-page="city"] .city-name .mark { display: inline-block; white-space: normal; overflow-wrap: anywhere; }
+[data-page="city"] .city-title > .city-name { font-size: var(--fs-h1); letter-spacing: -.03em; }
+@supports (width: 1cqi) { [data-page="city"] .city-title > .city-name { font-size: min(var(--fs-h1), calc(100cqi / var(--em))); } }
+[data-page="city"] .city-name .mark { display: inline-block; padding-bottom: .1em; margin-bottom: -.1em; white-space: normal; overflow-wrap: anywhere; }
 [data-page="city"] .city-name .mark::after { bottom: -.22em; animation: kws-brush var(--t-slow) var(--ease) var(--t) both; }
 /* A phone's head has one button, so the prices stay on the first screen. From 1280 intro left, action right */
 /* Below 600px the eyebrow's halves stack without the dot, as on the home page */
@@ -1628,12 +1738,12 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="contact"] .talk{justify-items:stretch;justify-self:start;gap:var(--s-2)}
 [data-page="contact"] .talk>*{margin:0}
 [data-page="contact"] :is(.lede,.steps p,dd){margin:0;text-wrap:balance}
-[data-page="contact"] .talk-tel{display:flex;align-items:center;gap:var(--s-3);min-height:var(--tap);color:var(--ink);font-size:min(var(--fs-h2),8.2vw);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
-[data-page="contact"] .talk-tel .ico{width:.72em;height:.72em;color:var(--brick);stroke-width:2.2}
+[data-page="contact"] .talk-tel{display:flex;align-items:center;gap:var(--s-3);min-height:var(--tap);color:var(--blue);font-size:min(var(--fs-h2),8.2vw);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-decoration:none}
+[data-page="contact"] .talk-tel .ico{width:.72em;height:.72em;stroke-width:2.2}
 [data-page="contact"] .talk .btn{margin-top:var(--s-2)}
 .js [data-page="contact"] .talk{grid-template-rows:auto auto auto calc(var(--btn-h) + var(--s-2))}
 [data-page="contact"] .talk-tel:active{color:var(--blue-deep)}
-@media (hover: hover){[data-page="contact"] .talk-tel:hover{color:var(--blue)}}
+@media (hover: hover){[data-page="contact"] .talk-tel:hover{color:var(--blue-deep)}}
 
 /* The enquiry ticket; the stamp lands once */
 [data-page="contact"] .ticket{min-width:0;padding-bottom:var(--s-7)}
@@ -1703,8 +1813,11 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="checkout"] .till-side .btn-row { justify-self: stretch; }
 /* /pay/: each price list fills its column */
 [data-page="pay"] .pay-groups .pricelist { justify-self: stretch; }
-/* /pay/: the project column holds three groups (start, final payment, payment plan), spaced like the columns */
+/* /pay/: each column holds two groups (start and the payment plan; final payment and the monthly plans), spaced like the columns.
+   Every button sits in a button row, clear of the price above it; the closing line keeps to the reading measure */
 [data-page="pay"] .pay-groups { row-gap: var(--stack); }
+[data-page="pay"] .pay-choice { margin-top: var(--s-3); }
+[data-page="pay"] .pay-groups ~ .fine { max-width: var(--measure); }
 [data-page="pay"] .pay-groups > .stack:has(> .stack) { --stack-gap: var(--stack); }
 [data-page="pay"] .pay-groups > .stack > .stack { --stack-gap: var(--s-4); justify-self: stretch; }
 
