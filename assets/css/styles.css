@@ -1,5 +1,5 @@
 /* KnightWebstudio: the "quiet showroom" design system (Apple-inspired: white and light-grey tiles, black feature tiles,
-   one blue for everything pressable, system type).  The site's one stylesheet; DESIGN.md is its handbook.
+   one blue for everything pressable, system type).  The site's one stylesheet; README.md is its handbook.
    Tokens first; one line per colour holds both themes: var(--L, day) var(--D, night). Tone scopes re-point them.
    Phone first; breakpoints 380, 600, 760, 980, 1100, 1280.
 
@@ -887,7 +887,7 @@ fieldset.field { display: block; }
 @media (min-width: 600px) { .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* == 15 Closing band == */
-/* The kit's band on .on-blue: kws-close (statement), --strip, --card (its .kws-appt is in motion.css). Markup: DESIGN.md */
+/* The kit's band on .on-blue: kws-close (statement), --strip, --card (its .kws-appt is in motion.css). Markup: README.md, "Motion kit" */
 .kws-close{--_i:var(--ink);--_g:var(--board);--_au:var(--gold);--_d:color-mix(in oklab,var(--_g),black 28%);--_x:center;--_t:clamp(2.375rem,1.1rem + 5.4vw,4.75rem);position:relative;padding:var(--_p,var(--sec)) 0;background:var(--_g);color:var(--ink-2);font-family:var(--font-text);text-align:var(--_x);overflow-wrap:anywhere}
 .kws-close[class]{background-image:none}
 .kws-close::before{content:none}
@@ -1374,7 +1374,7 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="consulting"] .head-film::after { content: ""; position: absolute; inset: 0; background: var(--photo-veil); pointer-events: none; }
 [data-page="consulting"] .head-film video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 58% 60%; }
 @media (min-width: 760px) { [data-page="consulting"] .head-film video { aspect-ratio: 21 / 9; } }
-/* Consulting. The calculator is the canonical one from DESIGN.md ("Calculator"): keep its markup and ids */
+/* Consulting. The calculator is the canonical one from README.md ("5a. Consulting page and calculator"): keep its markup and ids */
 
 /* Calculator: number fields on the left, the estimate as a receipt on the right */
 [data-page="consulting"] .calc, [data-page="consulting"] .calc-inputs { display: grid; gap: var(--s-5) var(--gap); align-items: start; }

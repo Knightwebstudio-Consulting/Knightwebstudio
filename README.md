@@ -55,9 +55,9 @@ only.
 
 | URL | Contents |
 | --- | --- |
-| `/` | Home, a short landing page: the headline over the Nabors site on a laptop, three doors (Automation with an example text-back, the Partnership, Websites) with one line and one link each, one photo tile ("Planned with you", a stock scene), two signposts (work, pricing), the closing band. No prices or detail on purpose: they live on the pages the doors open |
-| `/services/` | The hub: one tile per service by family (the automations, the partnership, Plan your growth, the website in every partnership), each with its price shown once, one line and "Learn more". No price strip or menu panel, on purpose: each price appears once on this page |
-| `/services/<service>/` | Fourteen detail pages, one per service: website-design, redesigns, ecommerce, brand-identity, seo-performance, care-plans, missed-call-text-back, online-booking, lead-follow-up, custom-automation, google-profile-reviews, launch-bundle, growth-audit, monthly-plans. Each has the price, why it matters, what's included, the tiers where there are some, how it works, the details (payment, running costs, ownership) and related services. `data-page="service"`; the menu marks Services with `aria-current="true"` |
+| `/` | Home, a short landing page: the headline over the Nabors site on a laptop, three doors (Automation with an example text-back, the Partnership with an example monthly report, Websites) with one line and one link each, one photo tile ("Planned with you", a stock scene), two signposts (work, pricing), the closing band. No prices or detail on purpose: they live on the pages the doors open |
+| `/services/` | The hub: one tile per service by family (the automations, the partnership, Plan your growth, the website in every partnership), each with its price shown once, one line and "Learn more". The whole tile is the link ("Learn more" is its visible label and its `::after` covers the tile), so a tile is never a card with one small link in it. No price strip or menu panel, on purpose: each price appears once on this page |
+| `/services/<service>/` | Fourteen detail pages, one per service: website-design, redesigns, ecommerce, brand-identity, seo-performance, care-plans, missed-call-text-back, online-booking, lead-follow-up, custom-automation, google-profile-reviews, launch-bundle, growth-audit, monthly-plans. Each has the price, why it matters, what's included, the tiers where there are some (package cards: `ul.svc-tiers` with `--cols`; add `svc-tiers-rows` only when every card lists the same facts in the same order, up to eight; the button is `.btn .btn-block`; the "Most popular" tab is `<span class="popular">` inside `.svc-tier-name`, as on `/pricing/`), how it works, the details (payment, running costs, ownership) and related services. `data-page="service"`; the menu marks Services with `aria-current="true"` |
 | `/consulting/` | Consulting & automation: a short stock clip under the head, where the week goes (worked example table), the four automations (one line and a picture each) and the Launch bundle, the revenue & time calculator, the four steps in brief with setup prices, the monthly partnership |
 | `/work/` | Four live projects as full case rows, the local one first |
 | `/process/` | Four-step "no surprises" explainer |
@@ -66,7 +66,7 @@ only.
 | `/contact/` | Inquiry form, spam honeypot, saved drafts, "what happens next" |
 | `/privacy/` | Plain-English privacy notice — see [Privacy page](#7-privacy-page) |
 | `/terms/` | Plain-English terms: the three payment options (in full, 50/50, or the payment plan), 7-day invoices, card only via Stripe, late interest, revision rounds per package, who writes the copy, care plan cancellation. The signed project agreement controls the details (cancellation fees are deliberately not listed here) |
-| `/pay/` | Pay online, for clients who have agreed a project: the three deposits and the three monthly plans, each with its checkout (or request) button. Not in the menu or the sitemap (noindex, like checkout); linked from the footer and the contact page |
+| `/pay/` | Pay online, for clients who have agreed a project: the deposit or full payment for each of the four packages, the final payment at launch, the payment plan note and the three monthly plans, each with its checkout button; two columns from 760px (start and payment plan; final payment and monthly plans). Not in the menu or the sitemap (noindex, like checkout); linked from the footer and the contact page |
 | `/checkout/`, `/checkout/success/` | Stripe embedded checkout for deposits and monthly plans, and the confirmation page it returns to. See `STRIPE_INTEGRATION_TODO.md` |
 | `/book/` | "Book a time": the Hub's public booking page, opened from a booking link that carries the business's details. The bare address says so and gives a way on. Its own inline styles, with the site's focus ring; noindex |
 | `/hub/` | KWS Hub, the installable app. Its own `hub.css` and `hub.js`, numbered separately from the site's assets, in step with its offline cache (`hub/sw.js`); noindex |
@@ -98,7 +98,9 @@ paragraph, check whether it gives a visitor less reason to get in touch.
 Every page also carries the top strip (city and tap-to-call number), a
 header, a light-grey footer and (except `/contact/`, `/privacy/`, `/terms/`, the
 checkout pages and `404.html`) the sticky phone bar with a Call button and the
-booking button. Below 1100px the menu is a full-screen sheet and the standard
+booking button. On `/start/` and the four city pages the bar is on screen from
+page load (`main.js` reads `data-page`); on every other page it appears after
+the first screen. Below 1100px the menu is a full-screen sheet and the standard
 header's "Book a free call" button is hidden; `/start/`, which has no menu,
 keeps that button in its header from 600px, and the not-found page's header
 is the brand alone. The phone number is always in the top strip; from 1280px
@@ -296,9 +298,12 @@ pattern, or Lighthouse will flag skipped heading levels.
   (`--glow-1` violet, `--glow-2` pink, `--glow-3` amber, `--glow-4` teal;
   `--tint-1` to `--tint-4`). Every page head (and the home hero) has a soft,
   blurred glow behind it that drifts slowly (`kws-aurora`); the closing band and
-  the home page's dark door glow the same way on black. The words marked
+  the home page's dark door glow the same way on black, at the one strength
+  `--glow-b` sets. The words marked
   `.mark` in a headline carry a slow-moving gradient (`kws-sheen`). The home
-  doors, the `/services/` tiles (one tint per family) and each service page
+  doors, the `/services/` tiles (one tint per family: a family sets only `--fam` and
+  `--tile-tint`; the tile's end colour is `--tile-end`, set by the band it sits
+  on, so every tile keeps an edge on either band) and each service page
   (`--fam`/`--fam-tint` on its `<main>`, by family) are tinted. None of this is
   blue, so blue still means pressable. Reduced motion and the pause control
   stop the drift and keep the colour.
@@ -315,7 +320,9 @@ pattern, or Lighthouse will flag skipped heading levels.
   e-commerce and Launch bundle service pages. Every other service page has one
   illustration beside "Why it matters": the text thread, the calendar, the
   enquiry list, the quote notices, or a `.mock` card (brand kit, local search,
-  care log, Google profile, action plan, monthly report). Each says
+  care log, Google profile, action plan, monthly report; the monthly report
+  also stands in the home page's Partnership door, so its rules are scoped to
+  the service pages and home). Each says
   "[your business]" or "Your Business", carries an Example flag and a caption,
   has no blue and no numbers (rule 3). The tiles on `/services/` carry one line
   icon each. To refresh a site's pictures, retake its 1200×630 desktop shot and a
@@ -440,7 +447,7 @@ nothing jumps, and gives the plain lists back if the script never comes.
 | Pause control | `shader.js` | Top strip from 760px, phone menu and footer |
 | Bookmark cards, spotlight carousel | `motion.js` for the spotlight | Not placed since the home page became a landing page |
 | Arc carousel | `motion.js` | `/start/` |
-| Cylinder slider | `motion.js` | `/consulting/` |
+| Cylinder slider | `motion.js` | `/consulting/`. It loops (no `data-loop="false"`): with two ends the kit pads each end with blank cards |
 | Folder cards, folder stack | `motion.js` for the stack | `/process/`, `/pricing/` (phones) |
 
 The carousel ring is in the kit for client sites but not on this one: its list
@@ -475,7 +482,8 @@ Leave out `kws-close--strip` for the centred statement (home, `/work/`), or use
 (`/pricing/`, `/start/`; it needs `motion.css`, and on a phone the card gives
 way to its button: below 600px the card layout takes the strip's centred look
 and the button takes the band's blue in both themes). `main.js` hides the
-sticky phone bar over `.kws-close`.
+sticky phone bar over `.kws-close`, and shows it from page load on `/start/`
+and the city pages (after the first screen everywhere else).
 
 **The pause control.** One switch stops everything that moves by itself, on
 every page, and is remembered (`localStorage`, key `kws-motion`; it sets
@@ -719,6 +727,7 @@ holding both themes, day first and night second:
 | `--mark-1` … `--mark-3` | The gradient of the one headline phrase a page may carry (`.mark`), text-safe by day: 3.8:1 or better along its whole length |
 | `--board-edge`, `--photo-veil` | Night only: a hairline round black feature tiles so they read on a dark band, and a veil over the two mood photos. Pictures of real work are never dimmed |
 | `--fs-h1` … `--fs-cap`, `--measure` | The type scale (17px body, nothing under 12px) and the reading width, about 65 characters |
+| `--fs-h1-home` | The home headline below 600px, sized so each of its two sentences keeps to one line from 360px |
 | `--s-0` … `--s-9`, `--gutter`, `--gap`, `--pad`, `--stack`, `--sec` | The 4px spacing scale and the fluid layout spaces |
 | `--r-xs` … `--r-pill`, `--shadow-1` … `--shadow-3` | Corner radii and shadows |
 | `--t-fast`, `--t`, `--t-slow`, `--ease` | Durations and the one easing curve |
@@ -755,7 +764,7 @@ never `<em>`.
 | Width | What changes |
 | --- | --- |
 | 380px | Below it is a small phone: the top strip reads "Baton Rouge", the brand shrinks, the phone bar's label shortens |
-| 600px | Button rows sit side by side; headline lines break where they are meant to; leaders appear in the contents list |
+| 600px | Button rows sit side by side; headline lines break where they are meant to; leaders appear in the contents list. Below it the home headline is one sentence a line at `--fs-h1-home`, and the home hero's place line is hidden because the top strip says it |
 | 760px | Two and three columns; stacked tables become tables; the footer is four columns |
 | 980px | Split layouts and the page head's aside sit side by side; the headline steps up |
 | 1100px | The desktop menu; the package table becomes one table; the price board is four across. Below it: the full-sheet menu and the sticky phone bar |
@@ -899,7 +908,23 @@ for the old figure before changing one.
 just above it the folder stack that phones see instead (the motion kit's; only
 one of the two is ever shown). A change to a package's price, payment line,
 size, design, inclusions, support or buttons goes in both.
-`python3 tools/check_pricing.py` compares them and says what differs.
+`python3 tools/check_pricing.py` compares them and says what differs. Each
+phone folder is a `<section class="kws-folder" id="pkg-…">`, not an
+`<article>`: the folder script gives it the tab panel role, which an article
+may not carry, and the checker finds the folders by that tag.
+
+Below 980px the Automation and monthly sections show their prices straight
+after the heading; the paragraph (and the Automation buttons) follow them.
+That is done with `order` in section 24 of `styles.css`, so the markup stays
+in desktop order.
+
+The monthly prices are also inside hidden button names, which a search for
+the visible figure finds but a search for `aria-label` does not:
+`Start plan<span class="sr-only">: Keep it running, $125 a month</span>` on
+`/pay/` and `/pricing/`, and the "Ask about Grow" and "Ask about Partner"
+buttons on `/pricing/`. A repeated button always gets its unique name this
+way, from hidden words after the visible text, never from an `aria-label`
+that rewrites it.
 
 The services page shows each service's price once, on its tile (and again on that
 service's own page), taken from the same tiers: design
@@ -1277,10 +1302,14 @@ clips them on purpose).
 
 Current Chrome, Edge, Firefox and Safari. The newer features each have a plain
 fallback or simply do nothing where they are missing: `subgrid` for the
-package table (cards instead), CSS masks for the brush underline (a plain
-underline), container queries for the town headline, the About card, the
+package table (cards instead), the package cards on the service pages and
+the home doors (each card then keeps its own rows, so facts and links may sit
+at different heights), CSS masks for the brush underline (a plain
+underline), container queries for the town headline (the name is the h1 size; the query
+only shrinks it on a very narrow phone), the About card, the
 checkout slip, the project captions and the price-list leaders (a leader too
-short to read is then still drawn), `:has()` on the checkout pages, the
+short to read is then still drawn), `:has()` on the checkout pages and for the row count of `.svc-tiers-rows`
+(without it the facts are not row-aligned; the rest of the card still is), the
 `translate` and `rotate` properties (a hover lift, the one tilted card, the stamp) and
 `text-wrap: balance` / `pretty`. The motion kit's backgrounds need WebGL on an
 offscreen canvas (Chrome 69, Firefox 105, Safari 17) and keep a still picture
