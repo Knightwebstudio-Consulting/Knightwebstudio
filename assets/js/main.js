@@ -290,7 +290,9 @@
   }
 
   /* ---------- Mobile sticky CTA ----------
-     Appears once the hero is behind you, and gets out of the way over the
+     Appears once the hero is behind you. On /start/ and the four town pages,
+     whose heads have no filled button on a phone, it is there from the first
+     screen. It gets out of the way over the
      contact section, the closing band (.kws-close, or .cta-band on an older
      page; both have their own booking button) and the footer, so it never
      covers what it points at. */
@@ -315,8 +317,9 @@
     }
 
     var ctaShown = false;
+    var ctaFromTop = /^(start|city)$/.test(document.body.getAttribute('data-page') || '');
     function updateCta() {
-      var past = window.scrollY > window.innerHeight * 0.6;
+      var past = ctaFromTop || window.scrollY > window.innerHeight * 0.6;
       var show = past && !nearForm && !(nav && nav.classList.contains('open'));
       if (show !== ctaShown) { ctaShown = show; mobileCta.classList.toggle('show', show); }
     }
