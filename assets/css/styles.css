@@ -1144,7 +1144,8 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="home"] .door:nth-child(1) { background: linear-gradient(170deg, var(--tint-1), var(--paper-2) 70%); }
 [data-page="home"] .door:nth-child(3) { background: linear-gradient(170deg, var(--tint-3), var(--paper-2) 70%); }
 [data-page="home"] .door.on-blue { position: relative; isolation: isolate; background: var(--board); }
-[data-page="home"] .door.on-blue::before { content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none; background: radial-gradient(50% 45% at 30% 20%, var(--glow-1), transparent 100%), radial-gradient(45% 40% at 75% 35%, var(--glow-2), transparent 100%); opacity: .38; animation: kws-aurora 20s ease-in-out infinite alternate; }
+[data-page="home"] .door.on-blue::before { content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none; background: radial-gradient(50% 45% at 30% 20%, var(--glow-1), transparent 100%), radial-gradient(45% 40% at 75% 35%, var(--glow-2), transparent 100%); opacity: var(--glow-b); animation: kws-aurora 20s ease-in-out infinite alternate; }
+[data-page="home"] .door.on-blue .eyebrow { color: var(--ink-2); }   /* the label sits on the glow, so it takes the stronger grey */
 [data-page="home"] h1 .mark { white-space: normal; }
 [data-page="home"] .door .eyebrow { margin-bottom: var(--s-2); }
 [data-page="home"] .door-title { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.1; }
