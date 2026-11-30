@@ -33,15 +33,25 @@ tab is its own page, and the detail lives there.
 Most visitors are owners of local service businesses on a phone, so the phone
 view is the design and the desktop view is the same thing with more room.
 
+**This site is the reference for client previews.** The concept previews in the
+`mock-websites` repository never copy this site's look (each business gets its
+own), but they are held to its level of craft: contrast on the painted page,
+44px tap targets, one visible focus ring, a pause control, labelled samples,
+honest claims, search tags and speed. The written standard is
+`_templates/GOLD-STANDARD.md` in that repository; it cites this site's files
+line by line, so when a rule changes here, change it there too.
+
 ## Pages
 
-Nineteen pages, each with its own title. Sixteen of them also carry a
-description, a canonical URL and Open Graph tags. The other three are kept out
-of search results (`noindex`): the two checkout pages have a description and a
-canonical URL but no Open Graph tags, and the not-found page has a title only.
-The menu reaches eight pages; privacy, terms and the four city pages are
-linked from the footer; `/start/`, the two checkout pages and the not-found
-page are reached by link only.
+Thirty-six pages, each with its own title. Thirty of them are in the sitemap
+and carry a description, a canonical URL and Open Graph tags. The other six are
+kept out of search results (`noindex`): the two checkout pages and `/pay/` have
+a description and a canonical URL but no Open Graph tags; `/book/`, the Hub app
+at `/hub/` and the not-found page have a title only. The menu reaches eight
+pages; the fourteen service pages are linked from `/services/`; privacy, terms
+and the four city pages are linked from the footer; `/start/`, `/book/`,
+`/hub/`, the two checkout pages and the not-found page are reached by link
+only.
 
 | URL | Contents |
 | --- | --- |
@@ -58,6 +68,8 @@ page are reached by link only.
 | `/terms/` | Plain-English terms: the three payment options (in full, 50/50, or the payment plan), 7-day invoices, card only via Stripe, late interest, revision rounds per package, who writes the copy, care plan cancellation. The signed project agreement controls the details (cancellation fees are deliberately not listed here) |
 | `/pay/` | Pay online, for clients who have agreed a project: the three deposits and the three monthly plans, each with its checkout (or request) button. Not in the menu or the sitemap (noindex, like checkout); linked from the footer and the contact page |
 | `/checkout/`, `/checkout/success/` | Stripe embedded checkout for deposits and monthly plans, and the confirmation page it returns to. See `STRIPE_INTEGRATION_TODO.md` |
+| `/book/` | "Book a time": the Hub's public booking page, opened from a booking link that carries the business's details. The bare address says so and gives a way on. Its own inline styles, with the site's focus ring; noindex |
+| `/hub/` | KWS Hub, the installable app. Its own `hub.css` and `hub.js`, numbered separately from the site's assets, in step with its offline cache (`hub/sw.js`); noindex |
 | `/start/` | Landing page for ads, emails and posts: every service with its price, pricing tiers, selected work, the four steps, one call to action. No menu. See [Landing page](#8-landing-page-start) |
 | `/about/` | First-person About page for Christian Knight: background, how he works, selected work and contact details. The founder photo is intentionally left out for now — add one later beside the business card in the page head if wanted |
 | `/web-design-baton-rouge/`, `/web-design-gonzales/`, `/web-design-prairieville/`, `/web-design-denham-springs/` | Local service-area pages: unique copy per city, Smilys Softwash as local work, published prices, a short city FAQ, contact + booking CTAs. Linked from the footer's "Areas we serve" column |
@@ -92,13 +104,17 @@ keeps that button in its header from 600px, and the not-found page's header
 is the brand alone. The phone number is always in the top strip; from 1280px
 the standard header shows it too, once that strip has scrolled away. The header
 is a translucent bar that blurs the page beneath it. Where something moves by
-itself, a "Pause motion" control sits in the phone menu and in the footer (the
-page heads no longer have moving backgrounds, so the top strip stays quiet; see
-[Motion kit](#motion-kit)).
+itself, a "Pause motion" control sits in the top strip from 760px (the first
+stop after the skip link), in the phone menu and in the footer. A page head's
+slow glow is cut off at the head's top edge, so the strip and the header look
+the same on every page; see [Motion kit](#motion-kit). The top strip is a
+labelled landmark and the target of the footer's "Back to top", so keyboard
+focus restarts at the top of the page with the scroll.
 
 Also built in: light/dark theme toggle (light is the default; a saved choice
-wins, otherwise a device set to dark gets the night theme; an inline script
-applies it before first paint so there is no flash), sticky
+wins, otherwise the page follows the device, also when the device changes with
+the page open; an inline script applies a saved choice and the browser bar
+colour before first paint so there is no flash), sticky
 header, mobile menu, scroll reveal
 animations, `prefers-reduced-motion` support, keyboard accessibility, skip
 link, Open Graph tags for link previews, and JSON-LD structured data for
@@ -168,7 +184,7 @@ page's title, description, Open Graph tags, JSON-LD or `<main>`.
 
 | Partial | What it is |
 | --- | --- |
-| `topbar.inc` | Skip link and the top strip: the city, the pause control (shown by `shader.js`) and the tap-to-call number |
+| `topbar.inc` | Skip link and the top strip (a labelled landmark, `id="top"`, the target of "Back to top"): the city, the pause control (shown by `shader.js`, visible from 760px) and the tap-to-call number |
 | `header.inc` | The standard header: crest and name, the menu (its foot holds the pause control), the theme button, "Book a free call" |
 | `header-start.inc` | `/start/`: no menu on purpose, one booking button |
 | `header-bare.inc` | `404.html`: the brand only (that page loads no script) |
@@ -215,9 +231,10 @@ pattern, or Lighthouse will flag skipped heading levels.
 ```
 
 - **Asset versions.** Every link to a stylesheet or script carries the same
-  version number, now `?v=18`: `styles.css` (all 20 pages), `main.js` (all but
+  version number, now `?v=18`: `styles.css` (all 34 pages that use the site's
+  stylesheet; `/book/` and `/hub/` carry their own), `main.js` (all of those but
   404, which loads no script), `calculator.js` (/consulting/), `shader.js`
-  (the 14 pages with motion), `motion.js` (/start/, /consulting/,
+  (the 28 pages with motion), `motion.js` (/start/, /consulting/,
   /pricing/), the kit's stylesheet `motion.css` (those three and /process/),
   and `checkout-monitor.js` (both checkout pages).
   GitHub Pages lets browsers keep a file for ten minutes, so a visitor who had
@@ -315,7 +332,8 @@ pattern, or Lighthouse will flag skipped heading levels.
   among printed website sketches; six seconds, muted, looped, played by
   `main.js` like the home clip). They show a scene, never a client, a client's
   site, a result, a testimonial or a team member, carry no faces, logos or
-  readable text, and stay out of the work rows. The colour is quieted a little
+  readable text, and stay out of the work rows. At night a veil (`--photo-veil`)
+  dims both scenes so neither outshines the headline beside it. The colour is quieted a little
   so they sit with the grey tiles, the page names printed on the photo's site
   map are softened, and the clip is cropped above the handwritten measurements.
   A new one follows the same rules, at most about 150 KB a picture (AVIF and
@@ -391,7 +409,10 @@ keyboard and screen-reader behaviour, and a demo page), lives with the
 project's working files, not in this repository: `base.css`, `motion.css`,
 `ring.css`, `shader.js`, `motion.js` and `README.md`. `motion.css`, `shader.js`
 and `motion.js` here are byte for byte the kit's files; `styles.css` carries
-`base.css` with the kit's colour variables resolved to this site's tokens.
+`base.css` with the kit's colour variables resolved to this site's tokens, and
+(section 17) a small site layer over the untouched `motion.css`: kit numerals
+are grey like the site's step numbers, and the pause control, the cylinder
+arrows and the phone folder tabs are outlined in `--ctl`.
 
 **How a page loads it.** In the `<head>`, `motion.css?v=18` directly after
 `styles.css?v=18`, only on a page that places a card or a carousel. At the end
@@ -411,12 +432,12 @@ nothing jumps, and gives the plain lists back if the script never comes.
 
 | Component | Script | Where |
 | --- | --- | --- |
-| Wash: slow light behind a page head | `shader.js` | Switched off in the stylesheet since the redesign (the markup stays on `/start/`, `/about/` and the city pages) |
-| Band: slow folds in a closing band | `shader.js` | Switched off in the stylesheet since the redesign; the band is a plain black tile |
+| Wash: slow light behind a page head | `shader.js` | Switched off in the stylesheet since the redesign (the markup stays on `/start/`, `/about/` and the city pages). Page heads carry a slow CSS glow instead (`kws-aurora`, strength `--glow-a`), cut off at the head's top edge |
+| Band: slow folds in a closing band | `shader.js` | Switched off in the stylesheet since the redesign; the band is a black tile with the same CSS glow (strength `--glow-b`, lower at night) |
 | Ribbon: silk art inside a card | `shader.js` | One folder (`/process/`) |
 | Closing band, three layouts: statement, strip, card | none | The end of every page that had one |
 | Footer, slim footer | none | Every page (slim on `/start/` and 404) |
-| Pause control | `shader.js` | Phone menu and footer (the top strip's copy is hidden by the stylesheet) |
+| Pause control | `shader.js` | Top strip from 760px, phone menu and footer |
 | Bookmark cards, spotlight carousel | `motion.js` for the spotlight | Not placed since the home page became a landing page |
 | Arc carousel | `motion.js` | `/start/` |
 | Cylinder slider | `motion.js` | `/consulting/` |
@@ -452,15 +473,18 @@ page loads.
 Leave out `kws-close--strip` for the centred statement (home, `/work/`), or use
 `kws-close--card` with the appointment card carrying the booking button
 (`/pricing/`, `/start/`; it needs `motion.css`, and on a phone the card gives
-way to its button). `main.js` hides the sticky phone bar over `.kws-close`.
+way to its button: below 600px the card layout takes the strip's centred look
+and the button takes the band's blue in both themes). `main.js` hides the
+sticky phone bar over `.kws-close`.
 
 **The pause control.** One switch stops everything that moves by itself, on
 every page, and is remembered (`localStorage`, key `kws-motion`; it sets
 `html[data-motion="off"]`). It starts paused when the device asks for reduced
 motion. Paused, the page is as still as with reduced motion: the backgrounds
 hold a frame, carousels move at once, and reveals and one-time flourishes do not
-play (`styles.css` section 18). It is in the top strip at every width, the phone
-menu and the footer's last row, and carries `hidden` until `shader.js` shows it,
+play (`styles.css` section 18). It is in the top strip from 760px (an icon,
+with its words from 1100px), the phone menu and the footer's last row, and
+carries `hidden` until `shader.js` shows it,
 so pages without the script, and visitors without JavaScript, never see a dead
 button.
 
@@ -689,8 +713,11 @@ holding both themes, day first and night second:
 | `--ink`, `--ink-2`, `--ink-3` | Headings, body copy, captions |
 | `--line`, `--line-2`, `--ctl` | Hairlines, stronger rules and dashes, form-field outlines |
 | `--blue`, `--blue-deep`, `--blue-tint`, `--on-blue` | Pressable things, their hover, the tick's circle, text on a blue button |
-| `--brick`, `--brick-tint` | "Notice this": the stamp, the seal, errors. Eyebrows and numerals are grey (`--ink-3`) |
+| `--brick`, `--brick-tint` | "Notice this": the stamp, the seal, errors. Eyebrows and numerals are grey (`--ink-3`), the motion kit's numerals included; inside a page head or the home hero, where they sit on the glow, the eyebrow, lede and breadcrumb take `--ink-2` |
 | `--board`, `--footer`, `--gold`, `--cream` | The black feature tiles and closing band, the light-grey footer; gold and cream remain only in the crest artwork |
+| `--glow-1` … `--glow-4`, `--glow-a`, `--glow-b` | The soft glow behind a page head and on black tiles: its colours, and how strong it is in a head (`-a`) and on a black tile (`-b`, lower at night) |
+| `--mark-1` … `--mark-3` | The gradient of the one headline phrase a page may carry (`.mark`), text-safe by day: 3.8:1 or better along its whole length |
+| `--board-edge`, `--photo-veil` | Night only: a hairline round black feature tiles so they read on a dark band, and a veil over the two mood photos. Pictures of real work are never dimmed |
 | `--fs-h1` … `--fs-cap`, `--measure` | The type scale (17px body, nothing under 12px) and the reading width, about 65 characters |
 | `--s-0` … `--s-9`, `--gutter`, `--gap`, `--pad`, `--stack`, `--sec` | The 4px spacing scale and the fluid layout spaces |
 | `--r-xs` … `--r-pill`, `--shadow-1` … `--shadow-3` | Corner radii and shadows |
@@ -698,13 +725,23 @@ holding both themes, day first and night second:
 
 The colour rule: **blue means pressable** and **brick means "notice this"**;
 everything else is black, white and greys. Nothing inside an
-illustration is blue, so that nothing blue is ever unpressable. Light is the
+illustration is blue, so that nothing blue is ever unpressable. Two things are
+colour on purpose, and nothing else is: the soft glow behind a page head and on
+black tiles (the closing band, the home page's Automation door), and at most
+one gradient phrase (`.mark`) inside a page's `h1`. Neither is pressable, and
+neither carries meaning. Light is the
 default theme; night is the same street after closing, and each is a finished
 design. `site.webmanifest` and each page's `theme-color` carry the day paper,
 `#FFFFFF`; `tools/art/render.js` repeats four day colours for the icons.
 
 If you change a colour, re-check contrast in both themes: text needs 4.5:1,
-large text and control outlines 3:1.
+large text and control outlines 3:1. Text on a glow or a photo is measured on
+the painted pixels behind it, not against the page colour: caption grey that
+passes on white falls to about 3.5:1 on the glow. Print always uses the day
+tokens, switched in one line at the top of the print block.
+
+Wrapping: centred text is balanced (`text-wrap: balance`), so a centred lede
+never ends on one short word; left-aligned running text is `pretty`.
 
 **One typeface family.** Headings, prices and text are set in the device's
 system face (San Francisco on Apple devices: `-apple-system`), weight 600 for
