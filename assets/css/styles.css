@@ -43,19 +43,25 @@
   --brick: var(--L, #B64400) var(--D, #FF9F5A);
   --brick-tint: var(--L, #FBEDE4) var(--D, #3A2418);
   --board: var(--L, #000000) var(--D, #1D1D1F);
+  --board-edge: var(--L, transparent) var(--D, #48484A);   /* night only: a black tile on a dark band needs an edge */
   --footer: var(--L, #F5F5F7) var(--D, #161617);
   --focus: var(--L, #2C46C4) var(--D, #8FA5FF);
   --bezel: var(--L, #1D1D1F) var(--D, #3A3A3C);
   --shade: var(--L, rgba(0, 0, 0, .14)) var(--D, rgba(0, 0, 0, .6));
+  --photo-veil: var(--L, transparent) var(--D, rgba(0, 0, 0, .28));   /* night only: laid over a mood photo, never over a picture of real work */
   --glow-1: var(--L, #7C5CFF) var(--D, #8B6CFF);   /* violet */
   --glow-2: var(--L, #FF5C8A) var(--D, #FF6B96);   /* pink */
   --glow-3: var(--L, #FFB347) var(--D, #FFB347);   /* amber */
   --glow-4: var(--L, #2EC4B6) var(--D, #3DD6C8);   /* teal */
+  --mark-1: var(--L, #6A46FF) var(--D, #8B6CFF);   /* the headline phrase (.mark): the glow's hues as text, by day */
+  --mark-2: var(--L, #CC2460) var(--D, #FF6B96);   /* deep enough for 3:1 on the strongest glow, 4.5:1 on paper */
+  --mark-3: var(--L, #A05A00) var(--D, #FFB347);
   --tint-1: var(--L, #F3F0FF) var(--D, #1A1630);
   --tint-2: var(--L, #FFF0F4) var(--D, #2A1620);
   --tint-3: var(--L, #FFF6EA) var(--D, #2A1F12);
   --tint-4: var(--L, #EAFAF8) var(--D, #10262A);
   --glow-a: var(--L, .38) var(--D, .34);            /* how strong a page head's glow is */
+  --glow-b: var(--L, .34) var(--D, .22);            /* and a black tile's: its night ground is lighter, so the glow is less */
   --shadow-1: 0 2px 12px -4px var(--shade);
   --shadow-2: 0 10px 30px -14px var(--shade);
   --shadow-3: 0 24px 60px -24px var(--shade), 0 8px 20px -12px var(--shade);
@@ -176,13 +182,14 @@ h4, .h4 { font-size: var(--fs-h4); line-height: 1.25; letter-spacing: -.008em; }
 .label { margin: 0 0 var(--s-3); color: var(--ink-3); }
 .lede { max-width: var(--measure); font-size: var(--fs-lede); line-height: 1.38; letter-spacing: .004em; color: var(--ink-3); }
 .fine, .help, .form-fine, .print-kind, .fig-credit { font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-3); }
-/* Short lines break evenly; running text does not end on one word */
-.btn, .faq-item summary, .tier-plan, .board-head p, .board-extras dd, .points span, .spec-price small { text-wrap: balance; }
-.lede, .section-sub, .kws-close-text, .faq-body, .prose p, .steps p { text-wrap: pretty; }
+/* Short lines and centred text break evenly, so a centred block never ends on a stub (a centred head's lede: section
+   05; the closing band's text: section 15); left-aligned running text does not end on one word */
+.btn, .faq-item summary, .tier-plan, .board-head p, .board-extras dd, .points span, .spec-price small, .svc-tile-line { text-wrap: balance; }
+.lede, .section-sub, .faq-body, .prose p, .steps p { text-wrap: pretty; }
 
 .mark { white-space: nowrap; color: var(--ink); }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .mark { background: linear-gradient(100deg, var(--glow-1), var(--glow-2) 45%, var(--glow-3) 80%, var(--glow-1)) 0 50% / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: kws-sheen 2.4s var(--ease-out) .3s both; }
+  .mark { background: linear-gradient(100deg, var(--mark-1), var(--mark-2) 45%, var(--mark-3) 80%, var(--mark-1)) 0 50% / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: kws-sheen 2.4s var(--ease-out) .3s both; }
 }
 @keyframes kws-sheen { from { background-position: 100% 50%; } to { background-position: 0 50%; } }
 
@@ -196,8 +203,9 @@ h4, .h4 { font-size: var(--fs-h4); line-height: 1.25; letter-spacing: -.008em; }
 .section:not(.section-sand) + .section:not(.section-sand), .section-sand + .section-sand { padding-top: 0; }
 
 .page-head { padding-top: var(--stack); }
-/* A soft glow behind the head: three blurred colour fields that drift slowly (still with reduced motion or paused) */
-:is(.page-head, [data-page="home"] .hero) { position: relative; isolation: isolate; overflow-x: clip; }
+/* A soft glow behind the head: three blurred colour fields that drift slowly (still with reduced motion or paused).
+   The head cuts it off at its own top edge and sides, so it never tints the header or the top strip above it */
+:is(.page-head, [data-page="home"] .hero) { position: relative; isolation: isolate; overflow-x: clip; clip-path: inset(0 0 calc(-1 * var(--sec))); }
 /* The glow moves by transform only (cheap): the gradients are soft on their own, so nothing is blurred live */
 :is(.page-head, [data-page="home"] .hero)::before {
   content: ""; position: absolute; inset: -18% -10% auto; z-index: -1; height: min(46rem, 120%); pointer-events: none;
@@ -214,11 +222,14 @@ h4, .h4 { font-size: var(--fs-h4); line-height: 1.25; letter-spacing: -.008em; }
   66% { transform: translate3d(-5%, 2%, 0) scale(.96) rotate(-2deg); }
   100% { transform: translate3d(3%, 4%, 0) scale(1.04) rotate(1deg); }
 }
+/* Caption grey is for plain grounds: on the glow it falls to 3.5:1 by day, so the words set straight on it take the body ink */
+:is(.page-head, [data-page="home"] .hero) :is(.eyebrow, .lede, .svc-crumbs, .svc-price span, .page-head-aside > :is(.label, .fine)) { color: var(--ink-2); }
 /* A page head without an object beside it is centred, like a product page (the city pages size their headline to the
    column, so they keep the left edge) */
 :not([data-page="city"]) > main .page-head > .container:not(.page-head-split) { text-align: center; }
 :not([data-page="city"]) > main .page-head > .container:not(.page-head-split) > :is(h1, .lede, .price-strip) { margin-inline: auto; }
 :not([data-page="city"]) > main .page-head > .container:not(.page-head-split) > :is(.btn-row, .price-strip) { justify-content: center; }
+:not([data-page="city"]) > main .page-head > .container:not(.page-head-split) > .lede, [data-page="home"] .hero .lede { text-wrap: balance; }
 .page-head h1 { max-width: 14em; margin-bottom: var(--s-5); }
 .page-head .btn-row { margin-top: var(--s-6); }
 .page-head .price-strip { margin-top: var(--s-5); }
@@ -348,7 +359,8 @@ a.price-strip .price-strip-note { color: var(--blue); text-decoration: underline
 @media (max-width: 379.98px) { .topbar-tel .ico { display: none; } }
 /* The pause control (17), wherever shader.js shows it: in the top strip, a pill from 1100px and a round button below
    it, and in the phone menu. Nobody has to scroll to the footer, or open the menu, to stop a page head's background */
-/* The page heads no longer move, so the strip stays quiet: the pause control lives in the menu and the footer */
+/* The strip stays quiet: a page head's glow is cut off at the head's top edge (section 05) and never reaches it, and
+   the strip's copy of the pause control is hidden: the control lives in the menu and the footer */
 .topbar .kws-motion { display: none; }
 .topbar-tel { margin-left: auto; }
 .nav-foot .kws-motion { place-self: center; }
@@ -403,7 +415,7 @@ a.price-strip .price-strip-note { color: var(--blue); text-decoration: underline
 .card, .vig, .spec tr { padding: var(--pad); border-radius: var(--r-lg); box-shadow: var(--shadow-1); }
 .card { --well: var(--paper-3); }   /* a flat label on a card takes the darker well, as on a sand band */
 .board, .panel { position: relative; isolation: isolate; padding: var(--pad-lg); border-radius: var(--r-xl); }
-:is(.board, .panel.on-blue) { border: 0; box-shadow: var(--shadow-3); }
+:is(.board, .panel.on-blue) { border: 0; box-shadow: inset 0 0 0 var(--hair) var(--board-edge), var(--shadow-3); }
 :is(.board, .panel.on-blue)::before { content: none; }
 
 .ticks { --tick: 1.25rem; list-style: none; display: grid; gap: var(--s-3); }
@@ -764,6 +776,7 @@ a.price-strip .price-strip-note { color: var(--blue); text-decoration: underline
 :is(.notice-meta, .cal-log) .ico { color: var(--brick); stroke-width: 2.6; }
 .cal-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); padding-bottom: var(--s-3); font-size: var(--fs-sm); }
 .cal-head span { color: var(--ink-3); font-size: var(--fs-cap); font-weight: 600; }
+.cal-head .flag { color: var(--ink-2); }   /* the "Example" flag keeps its own ink on its own fill */
 .cal-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-2); }
 .cal-day { display: grid; gap: var(--s-2); }
 .cal-day span, .lead-src { color: var(--ink-3); font-size: var(--fs-cap); letter-spacing: .08em; }
@@ -867,7 +880,7 @@ fieldset.field { display: block; }
 .kws-close[class]{background-image:none}
 .kws-close::before{content:none}
 .kws-close{isolation:isolate;overflow:hidden}
-.kws-close::after{content:"";position:absolute;inset:-30% -15%;z-index:-1;pointer-events:none;background:radial-gradient(38% 55% at 20% 30%,var(--glow-1),transparent 100%),radial-gradient(36% 50% at 82% 35%,var(--glow-2),transparent 100%),radial-gradient(42% 58% at 55% 95%,var(--glow-4),transparent 100%);opacity:.34;animation:kws-aurora 26s ease-in-out infinite alternate-reverse}
+.kws-close::after{content:"";position:absolute;inset:-30% -15%;z-index:-1;pointer-events:none;background:radial-gradient(38% 55% at 20% 30%,var(--glow-1),transparent 100%),radial-gradient(36% 50% at 82% 35%,var(--glow-2),transparent 100%),radial-gradient(42% 58% at 55% 95%,var(--glow-4),transparent 100%);opacity:var(--glow-b);animation:kws-aurora 26s ease-in-out infinite alternate-reverse}
 .kws-close :where(h2,p){margin:0}
 .kws-close-in{display:grid;gap:20px clamp(32px,5vw,80px);width:min(100% - 2*var(--gutter),var(--maxw));margin:0 auto}
 .kws-close-title,.kws-close-tel a:any-link{color:var(--_i);font:600 var(--fs-h3)/1.06 var(--font-display);letter-spacing:-.015em}
@@ -889,9 +902,15 @@ fieldset.field { display: block; }
 
 @media (hover:hover){.kws-close-tel a:hover{text-decoration:underline}}
 @media print{.kws-close{display:none}}
-/* Site rule: on a phone the card layout is as short as the strip; the card (the sentence says what it says) gives way
-   to its button, which takes the band's tone */
-@media (max-width:599.98px){.kws-close--card{--_p:clamp(40px,5vw,72px)}.kws-close--card .kws-appt{display:contents}.kws-close--card .kws-appt>:not(.kws-btn){display:none}.kws-close--card .kws-appt>.kws-btn{margin:0}}
+/* Site rule: running text on the band's glow takes the body ink (caption grey fell to 3.6:1 at night), and is balanced
+   wherever the band is centred: every layout but the card from 600px, whose text is left-aligned */
+.kws-close :is(.kws-close-text,.fine){color:var(--ink-2)}
+.kws-close-text{text-wrap:balance}
+@media (min-width:600px){.kws-close--card .kws-close-text{text-wrap:pretty}}
+/* Site rule: on a phone the card layout is the strip (centred, its headline size, its button spacing); the card (the
+   sentence says what it says) gives way to its button, which takes the band's tone. The card is .on-paper, so its
+   tokens are switched to their night side there: the same values .on-blue gives the band */
+@media (max-width:599.98px){.kws-close--card{--_p:clamp(40px,5vw,72px);--_x:center;--_t:clamp(2rem,1.3rem + 3vw,3rem)}.kws-close--card .kws-appt{display:contents;--L: ;--D:initial;color-scheme:dark}.kws-close--card .kws-appt>:not(.kws-btn){display:none}.kws-close--card .kws-appt>.kws-btn{margin:0 0 calc(-1*var(--s-2))}}
 
 /* == 16 Footer and the phone's sticky bar == */
 /* The kit's footer (kws-foot, --slim) and the town at night (kws-skyline): the sky glows only where the pause control
@@ -1002,7 +1021,7 @@ fieldset.field { display: block; }
 :is(.print-img, .case .browser, .devices-lid) { overflow: hidden; }
 
 /* The kit's pause control (shader.js sets html[data-motion="off"] and remembers it) and the backgrounds' still layer */
-.kws-motion{display:inline-flex;align-items:center;box-sizing:border-box;min-width:var(--tap);min-height:var(--tap);margin:0;padding:0;border:1.5px solid var(--line-2);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:600 var(--fs-sm)/1 var(--font-text);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--t-fast),border-color var(--t-fast)}
+.kws-motion{display:inline-flex;align-items:center;box-sizing:border-box;min-width:var(--tap);min-height:var(--tap);margin:0;padding:0;border:1.5px solid var(--ctl);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:600 var(--fs-sm)/1 var(--font-text);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--t-fast),border-color var(--t-fast)}
 .kws-motion svg{width:18px;height:18px;margin-inline:11.5px;fill:currentColor;stroke:none}
 .kws-motion-label{margin-inline:-4px var(--s-4)}
 .kws-motion[hidden],.kws-motion .kws-play,[data-motion=off] .kws-motion .kws-pause{display:none}
@@ -1028,6 +1047,13 @@ fieldset.field { display: block; }
 [data-motion=off] .kws-shader::before,[data-motion=off] .kws-shader canvas{transition:none}
 /* Gold only on blue: the light behind a carousel's item in focus (the kit's --glow, gilt by default) is the card's */
 :root :is(.kws-arc,.kws-spot){--glow:var(--card)}
+/* Numerals are grey here and brick is kept for "notice this" (README section 4), in the kit's components too: the
+   folders' step numbers and the cylinder cards' */
+:root :is(.kws-folder-no,.kws-cyl-tag b){color:var(--ink-3)}
+/* A control drawn as an outline takes the control colour, 3:1 or better, never the hairline: the pause control above,
+   the cylinder's arrows, and the folder stack's tabs while they are separate buttons (a stack under 600px wide) */
+:root .kws-cyl-nav{--_l:var(--ctl)}
+@container (max-width:599.98px){.kws-tabs{--kws-e:var(--hair) solid var(--ctl)}}
 
 /* The crest builds once a visit, and on hover */
 .crest .facet { transform-box: fill-box; transform-origin: center; }
@@ -1072,6 +1098,8 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 }
 
 @media print {
+  /* Paper is always the day theme: every token goes back to its day value, then the overrides below apply */
+  :root:not([data-theme="light"]) { --L: initial; --D: ; color-scheme: light; }
   .topbar, .mobile-cta, .skip-link { display: none; }
   /* The header heads page one: crest, name and phone number, no menu or buttons */
   .site-header { position: static; box-shadow: none; }
@@ -1128,7 +1156,8 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="home"] .plan-tile .eyebrow { margin-bottom: var(--s-2); }
 [data-page="home"] .plan-title { max-width: 13em; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.1; }
 [data-page="home"] .plan-tile .more-link { margin-top: var(--s-2); }
-[data-page="home"] .plan-photo { display: block; overflow: hidden; }
+[data-page="home"] .plan-photo { display: block; position: relative; overflow: hidden; }
+[data-page="home"] .plan-photo::after { content: ""; position: absolute; inset: 0; background: var(--photo-veil); pointer-events: none; }
 [data-page="home"] .plan-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 @media (min-width: 760px) {
   [data-page="home"] .plan-tile { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
@@ -1273,7 +1302,8 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 
 /* == 21 Consulting: [data-page="consulting"], /consulting/ == */
 /* The clip under the page head (a licensed stock scene, README "Stock photos and clips"): wide on a desktop, closer on a phone */
-[data-page="consulting"] .head-film { width: min(100%, 64rem); margin: var(--stack) auto 0; overflow: hidden; border-radius: var(--r-xl); background: var(--paper-3); box-shadow: var(--shadow-3); }
+[data-page="consulting"] .head-film { position: relative; width: min(100%, 64rem); margin: var(--stack) auto 0; overflow: hidden; border-radius: var(--r-xl); background: var(--paper-3); box-shadow: var(--shadow-3); }
+[data-page="consulting"] .head-film::after { content: ""; position: absolute; inset: 0; background: var(--photo-veil); pointer-events: none; }
 [data-page="consulting"] .head-film video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 58% 60%; }
 @media (min-width: 760px) { [data-page="consulting"] .head-film video { aspect-ratio: 21 / 9; } }
 /* Consulting. The calculator is the canonical one from DESIGN.md ("Calculator"): keep its markup and ids */

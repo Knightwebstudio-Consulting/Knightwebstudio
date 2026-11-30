@@ -197,8 +197,8 @@ def check_pages(table):
         odd = sorted({int(a.replace(",", "")) for a in re.findall(r"\$(\d{1,3}(?:,\d{3})*)(?![\d,])", scan)} - allowed - {0})
         if odd:
             add("WARN", f"{rel}: amounts not in the price table (check they're current): " + ", ".join(f"${x:,}" for x in odd))
-        # 4. versions
-        for v in re.findall(r"\?v=(\d+)", h):
+        # 4. versions: the site's shared assets. The Hub app (hub/) numbers its own files, in step with its offline cache.
+        for v in re.findall(r"/assets/[^\"'\s>]+\?v=(\d+)", h):
             versions.setdefault(v, set()).add(rel)
         # 6. contact facts
         for tel in set(re.findall(r'href="(tel:[^"]+)"', h)):
