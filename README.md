@@ -99,8 +99,9 @@ Every page also carries the top strip (city and tap-to-call number), a
 header, a light-grey footer and (except `/contact/`, `/privacy/`, `/terms/`, the
 checkout pages and `404.html`) the sticky phone bar with a Call button and the
 booking button. On `/start/` and the four city pages the bar is on screen from
-page load (`main.js` reads `data-page`); on every other page it appears after
-the first screen. Below 1100px the menu is a full-screen sheet and the standard
+page load (`main.js` reads `data-page`), unless it would sit on the head's own
+button: on a short screen it waits until that button has scrolled clear. On
+every other page it appears after the first screen. Below 1100px the menu is a full-screen sheet and the standard
 header's "Book a free call" button is hidden; `/start/`, which has no menu,
 keeps that button in its header from 600px, and the not-found page's header
 is the brand alone. The phone number is always in the top strip; from 1280px
@@ -226,14 +227,14 @@ pattern, or Lighthouse will flag skipped heading levels.
     <section class="kws-close on-blue kws-shader-host"> … </section>   <!-- the closing band -->
   </main>
   … phone bar and footer (from tools/chrome/) …
-  <script src="/assets/js/main.js?v=18" defer></script>
-  <script src="/assets/js/shader.js?v=18" defer></script>   <!-- pages with motion -->
-  <script src="/assets/js/motion.js?v=18" defer></script>   <!-- pages with a carousel or the folder stack -->
+  <script src="/assets/js/main.js?v=19" defer></script>
+  <script src="/assets/js/shader.js?v=19" defer></script>   <!-- pages with motion -->
+  <script src="/assets/js/motion.js?v=19" defer></script>   <!-- pages with a carousel or the folder stack -->
 </body>
 ```
 
 - **Asset versions.** Every link to a stylesheet or script carries the same
-  version number, now `?v=18`: `styles.css` (all 34 pages that use the site's
+  version number, now `?v=19`: `styles.css` (all 34 pages that use the site's
   stylesheet; `/book/` and `/hub/` carry their own), `main.js` (all of those but
   404, which loads no script), `calculator.js` (/consulting/), `shader.js`
   (the 28 pages with motion), `motion.js` (/start/, /consulting/,
@@ -242,7 +243,7 @@ pattern, or Lighthouse will flag skipped heading levels.
   GitHub Pages lets browsers keep a file for ten minutes, so a visitor who had
   the old files would otherwise get new HTML with an old stylesheet or script.
   Whenever you change any of them, raise the number by one on every link in
-  every page in the same commit (`grep -rl '?v=18' --include=*.html .` lists the
+  every page in the same commit (`grep -rl '?v=19' --include=*.html .` lists the
   pages), and keep every link on the same number. Fonts and images are not
   versioned: give a changed one a new file name instead.
 - **Scripts.** Every script is a file loaded with `defer` at the end of the
@@ -421,14 +422,14 @@ and `motion.js` here are byte for byte the kit's files; `styles.css` carries
 are grey like the site's step numbers, and the pause control, the cylinder
 arrows and the phone folder tabs are outlined in `--ctl`.
 
-**How a page loads it.** In the `<head>`, `motion.css?v=18` directly after
-`styles.css?v=18`, only on a page that places a card or a carousel. At the end
+**How a page loads it.** In the `<head>`, `motion.css?v=19` directly after
+`styles.css?v=19`, only on a page that places a card or a carousel. At the end
 of the `<body>`, after `main.js`, with `defer`, nothing render-blocking:
 
 ```html
-<script src="/assets/js/main.js?v=18" defer></script>
-<script src="/assets/js/shader.js?v=18" defer></script>   <!-- any page with motion -->
-<script src="/assets/js/motion.js?v=18" defer></script>   <!-- only with a carousel or the folder stack -->
+<script src="/assets/js/main.js?v=19" defer></script>
+<script src="/assets/js/shader.js?v=19" defer></script>   <!-- any page with motion -->
+<script src="/assets/js/motion.js?v=19" defer></script>   <!-- only with a carousel or the folder stack -->
 ```
 
 The first-paint snippet (`tools/chrome/head-script.inc`) carries the kit's
@@ -915,8 +916,14 @@ may not carry, and the checker finds the folders by that tag.
 
 Below 980px the Automation and monthly sections show their prices straight
 after the heading; the paragraph (and the Automation buttons) follow them.
-That is done with `order` in section 24 of `styles.css`, so the markup stays
-in desktop order.
+In those two sections the head's two halves are the section's own children
+(`.section-head`, then `.section-lede`), not one split header, so `order` in
+section 24 of `styles.css` can place the second half after the prices. The
+markup stays in desktop order; `reading-flow: flex-visual` on the container
+makes the keyboard and screen readers follow the order on screen where the
+browser supports it (Chrome and Edge today), and elsewhere they follow the
+markup. Keep the two halves as direct children: the property does not reach
+through a wrapper that gives up its box.
 
 The monthly prices are also inside hidden button names, which a search for
 the visible figure finds but a search for `aria-label` does not:
@@ -1309,7 +1316,9 @@ underline), container queries for the town headline (the name is the h1 size; th
 only shrinks it on a very narrow phone), the About card, the
 checkout slip, the project captions and the price-list leaders (a leader too
 short to read is then still drawn), `:has()` on the checkout pages and for the row count of `.svc-tiers-rows`
-(without it the facts are not row-aligned; the rest of the card still is), the
+(without it the facts are not row-aligned; the rest of the card still is),
+`reading-flow` on two `/pricing/` sections (without it the keyboard follows
+the markup, which is the desktop order), the
 `translate` and `rotate` properties (a hover lift, the one tilted card, the stamp) and
 `text-wrap: balance` / `pretty`. The motion kit's backgrounds need WebGL on an
 offscreen canvas (Chrome 69, Firefox 105, Safari 17) and keep a still picture

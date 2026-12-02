@@ -1255,7 +1255,9 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 }
 
 /* The picture beside "Why it matters": real work on devices, or a labelled illustration (.mock and the shared mocks).
-   The monthly-report mock (.mock, .mock-head, .mock-checks) also stands in the home page's Partnership door */
+   The monthly-report mock (.mock, .mock-head, .mock-checks) also stands in the home page's Partnership door.
+   A checklist row is icon, label, note: label and note are both auto columns, so whichever is long wraps
+   between words and neither is ever squeezed narrower than its longest word */
 [data-page="service"] .svc-fig .devices { width: 100%; }
 [data-page="service"] .svc-fig :is(.cal, .leads, .mock) { width: min(100%, 24rem); text-align: left; }
 [data-page="service"] .cal-head .flag, :is([data-page="service"], [data-page="home"]) .mock-head .flag { font-weight: 600; }
@@ -1265,7 +1267,7 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 :is([data-page="service"], [data-page="home"]) .mock p { margin: 0; }
 :is([data-page="service"], [data-page="home"]) .mock-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); color: var(--ink); font-size: var(--fs-sm); }
 :is([data-page="service"], [data-page="home"]) .mock-checks { list-style: none; display: grid; gap: 0; }
-:is([data-page="service"], [data-page="home"]) .mock-checks li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: var(--s-3); padding-block: var(--s-3); border-top: var(--seam); color: var(--ink); font-size: var(--fs-sm); }
+:is([data-page="service"], [data-page="home"]) .mock-checks li { display: grid; grid-template-columns: max-content auto auto; align-items: center; gap: var(--s-3); padding-block: var(--s-3); border-top: var(--seam); color: var(--ink); font-size: var(--fs-sm); }
 :is([data-page="service"], [data-page="home"]) .mock-checks .ico { color: var(--ink-3); stroke-width: 2.4; }
 :is([data-page="service"], [data-page="home"]) .mock-checks small { color: var(--ink-3); font-size: var(--fs-label); text-align: right; }
 [data-page="service"] .mock-logo { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-5); border-radius: var(--r-md); background: var(--paper-2); }
@@ -1574,17 +1576,22 @@ html:not(.js) :is(#theme-toggle, .nav-toggle, .nav-foot) { display: none; }
 [data-page="pricing"] #payment ul{max-width:var(--measure)}
 [data-page="pricing"] .payplan{margin-top:var(--s-5)}
 
-/* Consulting: four ruled groups */
-[data-page="pricing"] :is(#consulting, #care) .section-head-split{align-items:start}
-[data-page="pricing"] .section-head .btn-row{margin-top:var(--s-5)}
-/* Below the split the prices come straight after each heading: the paragraph and its buttons follow them.
-   The header gives up its box so its two halves can be ordered with the section's other blocks. */
-@media (max-width:979.98px){
-[data-page="pricing"] :is(#consulting, #care)>.container{display:flex;flex-direction:column}
-[data-page="pricing"] :is(#consulting, #care) .section-head-split{display:contents}
-[data-page="pricing"] :is(#consulting, #care) .section-head-split>:first-child{margin-bottom:var(--stack)}
-[data-page="pricing"] :is(#consulting, #care) .section-head-split>:last-child{order:1;margin-top:var(--stack)}
+/* Consulting and the partnership: a split head whose two halves are the section's own children (.section-head, then
+   .section-lede), so below the split the lede and its buttons can follow the prices. reading-flow lets the keyboard
+   and screen readers follow that order where the browser supports it; the markup stays in the order the desktop shows. */
+[data-page="pricing"] :is(#consulting, #care)>.container{display:flex;flex-direction:column;reading-flow:flex-visual}
+[data-page="pricing"] :is(#consulting, #care) .section-head{max-width:none}
+[data-page="pricing"] :is(#consulting, #care) .section-lede{order:1;margin-top:var(--stack)}
 [data-page="pricing"] #care .card{order:2}
+[data-page="pricing"] .section-lede .btn-row{margin-top:var(--s-5)}
+@media (min-width:980px){
+[data-page="pricing"] :is(#consulting, #care)>.container{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:var(--gap-lg);align-items:start}
+[data-page="pricing"] :is(#consulting, #care)>.container>*{grid-column:1/-1}
+[data-page="pricing"] :is(#consulting, #care)>.container>.section-head{grid-column:1}
+[data-page="pricing"] :is(#consulting, #care)>.container>.section-lede{grid-column:2;order:0;margin:0 0 var(--stack)}
+[data-page="pricing"] #care .card{order:0}
+[data-page="pricing"] #care>.container>.fine{margin-bottom:0}   /* grid items keep both margins: the gap to the card stays one space-above */
+[data-page="pricing"] .section-lede .section-sub{margin:0}
 }
 [data-page="pricing"] .price-groups{row-gap:var(--stack)}
 [data-page="pricing"] .bundle{display:grid;justify-items:center;gap:var(--s-6);padding-top:var(--s-6);border-top:var(--frame)}

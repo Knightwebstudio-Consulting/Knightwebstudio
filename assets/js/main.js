@@ -318,8 +318,18 @@
 
     var ctaShown = false;
     var ctaFromTop = /^(start|city)$/.test(document.body.getAttribute('data-page') || '');
+    // On those pages the bar is there from the start, but never on top of the head's own
+    // button: on a short screen it waits until that button has scrolled clear of it.
+    var headBtns = ctaFromTop ? document.querySelectorAll('.page-head .btn') : [];
+    function headClear() {
+      var barTop = window.innerHeight - mobileCta.offsetHeight;
+      for (var i = 0; i < headBtns.length; i++) {
+        if (headBtns[i].getBoundingClientRect().bottom > barTop) return false;
+      }
+      return true;
+    }
     function updateCta() {
-      var past = ctaFromTop || window.scrollY > window.innerHeight * 0.6;
+      var past = ctaFromTop ? headClear() : window.scrollY > window.innerHeight * 0.6;
       var show = past && !nearForm && !(nav && nav.classList.contains('open'));
       if (show !== ctaShown) { ctaShown = show; mobileCta.classList.toggle('show', show); }
     }
