@@ -6,6 +6,7 @@
 
 <title>Growth Audit &amp; Action Plan | KnightWebStudio</title>
 <meta name="description" content="A 60-minute session and a written plan with fixed prices for $350, which comes off any project booked within 30 days. Or start with a free check.">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://knightwebstudio.com/services/growth-audit/">
@@ -41,6 +42,8 @@
       if (t === 'dark' || t === 'light') {
         d.setAttribute('data-theme', t);
         [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = t === 'dark' ? '#000000' : '#FFFFFF'; });
+        // The page declares both schemes, so a dark device gets a dark canvas before the stylesheet arrives: a saved choice narrows it to that one
+        var cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.content = t;
       }
     } catch (e) { /* private mode: the page follows the device */ }
     // A visitor who paused the motion gets a still page from the first frame, also where shader.js is not loaded
@@ -72,7 +75,7 @@
 </script>
 <script src="https://js.sentry-cdn.com/b08a9aa8b3df252aac8a08def83e7fa8.min.js" crossorigin="anonymous" async></script>
 <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/styles.css?v=19">
+<link rel="stylesheet" href="/assets/css/styles.css?v=20">
 
 <script type="application/ld+json">
 {
@@ -722,7 +725,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=19" defer></script>
-<script src="/assets/js/shader.js?v=19" defer></script>
+<script src="/assets/js/main.js?v=20" defer></script>
+<script src="/assets/js/shader.js?v=20" defer></script>
 </body>
 </html>
