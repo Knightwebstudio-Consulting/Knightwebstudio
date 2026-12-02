@@ -385,7 +385,7 @@ function clientEmail(s) {
         { text: "To cancel or change, give us 10 days' written notice (email is fine). There's no fee. Your plan runs through the end of the month you've already paid for, with no partial refunds. If notice arrives less than 10 days before the next billing date, that next month is still billed and service runs through it." },
       ]
     : [
-        { text: "Book your 30-minute kickoff call to go through your goals, content and timeline:", link: CALENDLY_URL },
+        { text: "Book a quick kickoff call to go through your goals, content and timeline:", link: CALENDLY_URL },
         { text: "We'll email you within one business day to confirm the details and let you know what we need from you." },
       ];
   const receipt = "Stripe sends your receipt separately.";
