@@ -8,6 +8,7 @@
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
       Call
     </a>
-    <a class="btn btn-primary" href="/contact/" data-booking>Free 30-min call<span> · no pitch</span></a>
+    <a class="btn" href="/contact/#contact-form" aria-label="Send an inquiry">Write</a>
+    <a class="btn btn-primary" href="/contact/" data-booking>Book a call<span> · get started in minutes</span></a>
   </div>
 </div>

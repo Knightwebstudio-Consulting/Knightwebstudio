@@ -990,7 +990,7 @@ fieldset.field { display: block; }
   .mobile-cta .btn-primary { flex: 1; min-width: 0; gap: 0; }
   .mobile-cta .btn-primary span { white-space: pre; font-weight: 600; }
 }
-@media (max-width: 379.98px) { .mobile-cta .btn-primary span:not(.sr-only) { display: none; } }
+@media (max-width: 559.98px) { .mobile-cta .btn-primary span:not(.sr-only) { display: none; } }
 /* A window under 300px tall (a laptop at 400%): header and phone bar let go, so the reader keeps the window; the header
    stays relative, so the phone menu still opens above the page. Phones held sideways are taller and keep both */
 @media (max-height: 300px) {
