@@ -227,14 +227,14 @@ pattern, or Lighthouse will flag skipped heading levels.
     <section class="kws-close on-blue kws-shader-host"> … </section>   <!-- the closing band -->
   </main>
   … phone bar and footer (from tools/chrome/) …
-  <script src="/assets/js/main.js?v=20" defer></script>
-  <script src="/assets/js/shader.js?v=20" defer></script>   <!-- pages with motion -->
-  <script src="/assets/js/motion.js?v=20" defer></script>   <!-- pages with a carousel or the folder stack -->
+  <script src="/assets/js/main.js?v=21" defer></script>
+  <script src="/assets/js/shader.js?v=21" defer></script>   <!-- pages with motion -->
+  <script src="/assets/js/motion.js?v=21" defer></script>   <!-- pages with a carousel or the folder stack -->
 </body>
 ```
 
 - **Asset versions.** Every link to a stylesheet or script carries the same
-  version number, now `?v=20`: `styles.css` (all 34 pages that use the site's
+  version number, now `?v=21`: `styles.css` (all 34 pages that use the site's
   stylesheet; `/book/` and `/hub/` carry their own), `main.js` (all of those but
   404, which loads no script), `calculator.js` (/consulting/), `shader.js`
   (the 28 pages with motion), `motion.js` (/start/, /consulting/,
@@ -243,7 +243,7 @@ pattern, or Lighthouse will flag skipped heading levels.
   GitHub Pages lets browsers keep a file for ten minutes, so a visitor who had
   the old files would otherwise get new HTML with an old stylesheet or script.
   Whenever you change any of them, raise the number by one on every link in
-  every page in the same commit (`grep -rl '?v=20' --include=*.html .` lists the
+  every page in the same commit (`grep -rl '?v=21' --include=*.html .` lists the
   pages), and keep every link on the same number. Fonts and images are not
   versioned: give a changed one a new file name instead.
 - **Scripts.** Every script is a file loaded with `defer` at the end of the
@@ -422,14 +422,14 @@ and `motion.js` here are byte for byte the kit's files; `styles.css` carries
 are grey like the site's step numbers, and the pause control, the cylinder
 arrows and the phone folder tabs are outlined in `--ctl`.
 
-**How a page loads it.** In the `<head>`, `motion.css?v=20` directly after
-`styles.css?v=20`, only on a page that places a card or a carousel. At the end
+**How a page loads it.** In the `<head>`, `motion.css?v=21` directly after
+`styles.css?v=21`, only on a page that places a card or a carousel. At the end
 of the `<body>`, after `main.js`, with `defer`, nothing render-blocking:
 
 ```html
-<script src="/assets/js/main.js?v=20" defer></script>
-<script src="/assets/js/shader.js?v=20" defer></script>   <!-- any page with motion -->
-<script src="/assets/js/motion.js?v=20" defer></script>   <!-- only with a carousel or the folder stack -->
+<script src="/assets/js/main.js?v=21" defer></script>
+<script src="/assets/js/shader.js?v=21" defer></script>   <!-- any page with motion -->
+<script src="/assets/js/motion.js?v=21" defer></script>   <!-- only with a carousel or the folder stack -->
 ```
 
 The first-paint snippet (`tools/chrome/head-script.inc`) carries the kit's
