@@ -227,14 +227,14 @@ pattern, or Lighthouse will flag skipped heading levels.
     <section class="kws-close on-blue kws-shader-host"> … </section>   <!-- the closing band -->
   </main>
   … phone bar and footer (from tools/chrome/) …
-  <script src="/assets/js/main.js?v=20" defer></script>
-  <script src="/assets/js/shader.js?v=20" defer></script>   <!-- pages with motion -->
-  <script src="/assets/js/motion.js?v=20" defer></script>   <!-- pages with a carousel or the folder stack -->
+  <script src="/assets/js/main.js?v=21" defer></script>
+  <script src="/assets/js/shader.js?v=21" defer></script>   <!-- pages with motion -->
+  <script src="/assets/js/motion.js?v=21" defer></script>   <!-- pages with a carousel or the folder stack -->
 </body>
 ```
 
 - **Asset versions.** Every link to a stylesheet or script carries the same
-  version number, now `?v=20`: `styles.css` (all 34 pages that use the site's
+  version number, now `?v=21`: `styles.css` (all 34 pages that use the site's
   stylesheet; `/book/` and `/hub/` carry their own), `main.js` (all of those but
   404, which loads no script), `calculator.js` (/consulting/), `shader.js`
   (the 28 pages with motion), `motion.js` (/start/, /consulting/,
@@ -243,7 +243,7 @@ pattern, or Lighthouse will flag skipped heading levels.
   GitHub Pages lets browsers keep a file for ten minutes, so a visitor who had
   the old files would otherwise get new HTML with an old stylesheet or script.
   Whenever you change any of them, raise the number by one on every link in
-  every page in the same commit (`grep -rl '?v=20' --include=*.html .` lists the
+  every page in the same commit (`grep -rl '?v=21' --include=*.html .` lists the
   pages), and keep every link on the same number. Fonts and images are not
   versioned: give a changed one a new file name instead.
 - **Scripts.** Every script is a file loaded with `defer` at the end of the
@@ -407,7 +407,7 @@ collection, so there is no licence to pass on. No library, no CDN, no build step
 
 | File | What it holds | Where it loads |
 | --- | --- | --- |
-| `assets/js/shader.js` | The three animated backgrounds (wash, band, ribbon) and the pause control | Every page with something that moves: all but privacy, terms, both checkout pages and 404 |
+| `assets/js/shader.js` | The three animated backgrounds (wash, band, ribbon) and the pause control | Every page with something that moves: all but privacy, terms, pay, both checkout pages and 404. Those pages hold their head glow still, because the glow drifts only where the pause control is shown |
 | `assets/js/motion.js` | The arc and spotlight carousels, the cylinder slider, the folder stack (and the ring, not used here) | Only pages that place one: home, `/start/`, `/consulting/`, `/pricing/` |
 | `assets/css/motion.css` | What a page places: folder and bookmark cards, the ribbon art, the folder stack, the appointment card, the arc, the spotlight, the cylinder | Only pages that place one: home, `/start/`, `/consulting/`, `/process/`, `/pricing/` |
 | `styles.css` sections 15 to 17 | The kit's base layer: the closing band, the footer and the town at night, the pause control, the backgrounds' still picture. The kit's `.kws-btn` is the site's `.btn` (section 07) | Every page |
@@ -422,14 +422,14 @@ and `motion.js` here are byte for byte the kit's files; `styles.css` carries
 are grey like the site's step numbers, and the pause control, the cylinder
 arrows and the phone folder tabs are outlined in `--ctl`.
 
-**How a page loads it.** In the `<head>`, `motion.css?v=20` directly after
-`styles.css?v=20`, only on a page that places a card or a carousel. At the end
+**How a page loads it.** In the `<head>`, `motion.css?v=21` directly after
+`styles.css?v=21`, only on a page that places a card or a carousel. At the end
 of the `<body>`, after `main.js`, with `defer`, nothing render-blocking:
 
 ```html
-<script src="/assets/js/main.js?v=20" defer></script>
-<script src="/assets/js/shader.js?v=20" defer></script>   <!-- any page with motion -->
-<script src="/assets/js/motion.js?v=20" defer></script>   <!-- only with a carousel or the folder stack -->
+<script src="/assets/js/main.js?v=21" defer></script>
+<script src="/assets/js/shader.js?v=21" defer></script>   <!-- any page with motion -->
+<script src="/assets/js/motion.js?v=21" defer></script>   <!-- only with a carousel or the folder stack -->
 ```
 
 The first-paint snippet (`tools/chrome/head-script.inc`) carries the kit's
@@ -440,7 +440,7 @@ nothing jumps, and gives the plain lists back if the script never comes.
 
 | Component | Script | Where |
 | --- | --- | --- |
-| Wash: slow light behind a page head | `shader.js` | Switched off in the stylesheet since the redesign (the markup stays on `/start/`, `/about/` and the city pages). Page heads carry a slow CSS glow instead (`kws-aurora`, strength `--glow-a`), cut off at the head's top edge |
+| Wash: slow light behind a page head | `shader.js` | Switched off in the stylesheet since the redesign (the markup stays on `/start/`, `/about/` and the city pages). Page heads carry a slow CSS glow instead (`kws-aurora`, strength `--glow-a`), cut off at the head's top edge. It drifts only where the pause control is shown (`:root:has(.kws-motion:not([hidden]))`), so a page without `shader.js`, or any page with scripts off, keeps it still: nothing moves by itself without a way to stop it |
 | Band: slow folds in a closing band | `shader.js` | Switched off in the stylesheet since the redesign; the band is a black tile with the same CSS glow (strength `--glow-b`, lower at night) |
 | Ribbon: silk art inside a card | `shader.js` | One folder (`/process/`) |
 | Closing band, three layouts: statement, strip, card | none | The end of every page that had one |
@@ -741,7 +741,11 @@ black tiles (the closing band, the home page's Automation door), and at most
 one gradient phrase (`.mark`) inside a page's `h1`. Neither is pressable, and
 neither carries meaning. Light is the
 default theme; night is the same street after closing, and each is a finished
-design. `site.webmanifest` and each page's `theme-color` carry the day paper,
+design. Each page states both in its head (`<meta name="color-scheme"
+content="light dark">`), so a dark device paints a dark canvas before the
+stylesheet arrives instead of a white flash between pages; a saved choice
+narrows the tag to that one theme in the first-paint script.
+`site.webmanifest` and each page's `theme-color` carry the day paper,
 `#FFFFFF`; `tools/art/render.js` repeats four day colours for the icons.
 
 If you change a colour, re-check contrast in both themes: text needs 4.5:1,

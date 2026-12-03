@@ -13,6 +13,8 @@
       if (t === 'dark' || t === 'light') {
         d.setAttribute('data-theme', t);
         [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = t === 'dark' ? '#000000' : '#FFFFFF'; });
+        // The page declares both schemes, so a dark device gets a dark canvas before the stylesheet arrives: a saved choice narrows it to that one
+        var cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.content = t;
       }
     } catch (e) { /* private mode: the page follows the device */ }
     // A visitor who paused the motion gets a still page from the first frame, also where shader.js is not loaded

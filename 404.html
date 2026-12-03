@@ -2,6 +2,7 @@
 <html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,6 +27,8 @@
       if (t === 'dark' || t === 'light') {
         d.setAttribute('data-theme', t);
         [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.content = t === 'dark' ? '#000000' : '#FFFFFF'; });
+        // The page declares both schemes, so a dark device gets a dark canvas before the stylesheet arrives: a saved choice narrows it to that one
+        var cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.content = t;
       }
     } catch (e) { /* private mode: the page follows the device */ }
     // A visitor who paused the motion gets a still page from the first frame, also where shader.js is not loaded
@@ -56,7 +59,7 @@
   })();
 </script>
 <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/styles.css?v=20">
+<link rel="stylesheet" href="/assets/css/styles.css?v=21">
 </head>
 
 <body data-page="notfound">

@@ -223,6 +223,10 @@ h4, .h4 { font-size: var(--fs-h4); line-height: 1.25; letter-spacing: -.008em; }
   66% { transform: translate3d(-5%, 2%, 0) scale(.96) rotate(-2deg); }
   100% { transform: translate3d(3%, 4%, 0) scale(1.04) rotate(1deg); }
 }
+/* Nothing drifts unless the pause control is there to stop it. shader.js shows the control, so a page without
+   that script (pay, checkout, privacy, terms), or any page with scripts off, holds its glow still */
+:root:not(:has(.kws-motion:not([hidden]))) :is(.page-head, [data-page="home"] .hero, [data-page="home"] .door.on-blue)::before,
+:root:not(:has(.kws-motion:not([hidden]))) .kws-close::after { animation: none; }
 /* Caption grey is for plain grounds: on the glow it falls to 3.5:1 by day, so the words set straight on it take the body ink */
 :is(.page-head, [data-page="home"] .hero) :is(.eyebrow, .lede, .svc-crumbs, .svc-price span, .page-head-aside > :is(.label, .fine)) { color: var(--ink-2); }
 /* A page head without an object beside it is centred, like a product page (the city pages size their headline to the
