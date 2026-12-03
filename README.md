@@ -193,7 +193,7 @@ page's title, description, Open Graph tags, JSON-LD or `<main>`.
 | `header-bare.inc` | `404.html`: the brand only (that page loads no script) |
 | `footer.inc`, `footer-start.inc`, `footer-bare.inc` | The motion kit's footer, and the slim one on `/start/` and the 404 page (the 404 one has no year and no pause control: that page loads no script) |
 | `skyline.inc` | The Baton Rouge skyline that used to end every footer. No partial includes it since the November 2026 redesign; kept because `sync_chrome.py` still reads it |
-| `phone-bar.inc` | The sticky "Call" and "Free 30-min call" bar for phones and tablets |
+| `phone-bar.inc` | The sticky "Call", "Write" and "Book a call" bar for phones and tablets |
 | `head-script.inc` | The first-paint snippet: sets the theme before anything is drawn, marks the page as script-enabled, and holds the motion kit's carousels in place |
 
 `PAGES` at the top of `tools/sync_chrome.py` says which header and footer each
@@ -467,11 +467,11 @@ page loads.
   <div class="kws-close-in">
     <div class="kws-close-copy">
       <h2 class="kws-close-title" id="close-title">Still deciding? Book the free call.</h2>
-      <p class="kws-close-text">Thirty minutes, no pitch. …</p>
+      <p class="kws-close-text">A quick call, no pitch. …</p>
     </div>
     <div class="kws-close-acts">
-      <a class="kws-btn kws-btn--main" href="/contact/" data-booking>Book a free 30-minute call</a>
-      <a class="kws-btn" href="/contact/">Send an enquiry</a>
+      <a class="kws-btn kws-btn--main" href="/contact/" data-booking>Book a call to get started in minutes</a>
+      <a class="kws-btn" href="/contact/#contact-form">Send an inquiry</a>
     </div>
     <p class="kws-close-tel">Or call <a href="tel:+12252550837">(225) 255-0837</a></p>
   </div>
@@ -993,7 +993,7 @@ var SITE_CONFIG = {
 ```
 
 - **bookingUrl** — every booking button (they carry `data-booking`: "Book a
-  free 30-minute call" in page heads and closing bands, "Book a free call" in
+  call to get started in minutes" in page heads and closing bands, "Book a free call" in
   the header, the sticky phone bar's button) opens this link in a new tab, and
   the contact page shows its own booking button under the phone number. Empty,
   the buttons go to `/contact/` and that one stays hidden. (The comment above

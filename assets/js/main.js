@@ -15,7 +15,7 @@
 
      bookingUrl      Your public scheduling link (Cal.com, Calendly…). When
                      set, every "Book a discovery call" button opens it, and
-                     the contact page shows a "Book a 30-minute call" option
+                     the contact page shows a "Book a call to get started in minutes" option
                      beside the form. Empty: those buttons go to /contact/.
      analyticsScript The script URL from Plausible's install snippet (Site
                      settings → Site installation; it looks like
