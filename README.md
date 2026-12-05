@@ -827,13 +827,16 @@ Growth Audit, setup projects and monthly plans. Two rules keep it honest:
 
 **Every price is fixed. Never write a range, "from", "starting at" or
 "ballpark"** anywhere on the site: a range invites the buyer to pick their
-own number. A package's price covers exactly what its column in the package
+own number. The one exception is the Partner plan, which has no published
+price (5 December 2026): it is priced with each client after a call, so the
+site shows it as "Custom" in price slots and "priced to your needs" in
+sentences, never a figure. A package's price covers exactly what its column in the package
 table lists; anything beyond that is agreed in writing before work starts.
 
 **One way to write a price.** Always with the dollar sign and a comma
 (`$1,000`, never `$1000`). In a price list, a table or any other compact price
-line a monthly amount is `/mo` (`$500 or $1,000/mo`); in a sentence it is
-"a month" ("Monthly plans are $125, $500 or $1,000 a month"). FAQ answers
+line a monthly amount is `/mo` (`$125/mo, $500/mo or custom`); in a sentence it is
+"a month" ("Monthly plans are $125 or $500 a month, or a Partner plan priced to your needs"). FAQ answers
 keep their own wording, because they must match the structured data.
 
 Current published prices:
@@ -848,7 +851,7 @@ Current published prices:
 | Brand identity | $1,500 |
 | Keep it running plan | $125/month |
 | Grow plan | $500/month |
-| Partner plan | $1,000/month |
+| Partner plan | Custom, priced with each client (no published price) |
 | Growth Audit & action plan | $350 (comes off a project booked within 30 days) |
 | Strategy session | $150 |
 | Google profile & reviews setup | $500 |
@@ -875,12 +878,16 @@ Advisor and Partner plans:
   month within 2 business days, a 60-minute strategy call, the Google profile and
   review replies looked after, a monthly report, and domain and hosting renewals
   handled at cost. Shown as the default plan.
-- **Partner** ($1,000/month): everything in Grow, a second call, up to 5 hours of
+- **Partner** (custom, priced with each client after a call; no published price
+  since 5 December 2026): everything in Grow, a second call, up to 5 hours of
   hands-on work, automations looked after, unlimited small site requests within
   1 business day, urgent issues the same day and a direct text line. It also
   covers stores, which used to take Commerce care.
-Grow and Partner have no Stripe price yet, so their buttons go to
-`/contact/?package=grow` and `?package=partner`. Clients already on Essential,
+Their "Ask about" buttons go to `/contact/?package=grow` and `?package=partner`.
+Partner is never sold through checkout from the site: `/pay/` sends it to the
+contact form. The old `partner-plan` key in `server/plans.live-extra.json`
+still points at the old Partner Stripe price; archive that price in the
+Stripe Dashboard to close it. Clients already on Essential,
 Growth or Commerce care keep those subscriptions on their existing terms.
 `/services/care-plans/` shows all three; `/services/monthly-plans/` covers Grow
 and Partner. Since 11 November 2026 One-page sells through checkout
@@ -905,7 +912,7 @@ what it offers, how to reach it). It was raised from
 $1,500. Each price appears in `pricing/index.html`, the four project prices
 again on the home page's price board, the project prices plus the three
 monthly plans in every page's JSON-LD `OfferCatalog`, and the Keep it running
-$125/month, Grow $500/month and Partner $1,000/month figures in the FAQ answer
+$125/month and Grow $500/month figures (and Partner "priced to your needs") in the FAQ answer
 about monthly plans and the services page. The project tiers are also on `/start/` and the four city pages. Search
 for the old figure before changing one.
 
@@ -939,7 +946,7 @@ that rewrites it.
 
 The services page shows each service's price once, on its tile (and again on that
 service's own page), taken from the same tiers: design
-and build "$1,000, $2,000 or $4,000", e-commerce $8,000, monthly plans "$125, $500 or $1,000/mo",
+and build "$1,000, $2,000 or $4,000", e-commerce $8,000, monthly plans "$125/mo, $500/mo or custom",
 brand identity $1,500, redesigns "priced as a new site" (a redesign is one of
 the same packages), and SEO "in every build", because every tier includes SEO
 basics.
