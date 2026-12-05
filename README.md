@@ -886,8 +886,8 @@ Advisor and Partner plans:
 Their "Ask about" buttons go to `/contact/?package=grow` and `?package=partner`.
 Partner is never sold through checkout from the site: `/pay/` sends it to the
 contact form. The old `partner-plan` key in `server/plans.live-extra.json`
-still points at the old Partner Stripe price; archive that price in the
-Stripe Dashboard to close it. Clients already on Essential,
+still points at the old Partner Stripe price, which was archived on
+5 December 2026, so it can no longer start a checkout. Clients already on Essential,
 Growth or Commerce care keep those subscriptions on their existing terms.
 `/services/care-plans/` shows all three; `/services/monthly-plans/` covers Grow
 and Partner. Since 11 November 2026 One-page sells through checkout
