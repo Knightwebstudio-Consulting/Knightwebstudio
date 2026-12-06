@@ -13,7 +13,7 @@ Lead with automation and the ongoing partnership; the website is part of the
 package, never the headline. Every page names things in this order: the
 automations (missed-call text-back, quotes that follow up on their own, online
 booking, inquiry auto-replies, review requests), then the monthly partnership
-(Keep it running, Grow, Partner), then the website. Inquiry auto-replies and
+(Keep it running, Automate, Manage), then the website. Inquiry auto-replies and
 automatic review requests are part of the Lead follow-up system; the Google
 profile & reviews setup gives the review link and QR code. The name is
 KnightWebStudio Consulting in full (capital W and S), KnightWebStudio for short.
@@ -827,7 +827,7 @@ Growth Audit, setup projects and monthly plans. Two rules keep it honest:
 
 **Every price is fixed. Never write a range, "from", "starting at" or
 "ballpark"** anywhere on the site: a range invites the buyer to pick their
-own number. The one exception is the Partner plan, which has no published
+own number. The one exception is the Manage plan, which has no published
 price (5 December 2026): it is priced with each client after a call, so the
 site shows it as "Custom" in price slots and "priced to your needs" in
 sentences, never a figure. A package's price covers exactly what its column in the package
@@ -836,7 +836,7 @@ table lists; anything beyond that is agreed in writing before work starts.
 **One way to write a price.** Always with the dollar sign and a comma
 (`$1,000`, never `$1000`). In a price list, a table or any other compact price
 line a monthly amount is `/mo` (`$125/mo, $500/mo or custom`); in a sentence it is
-"a month" ("Monthly plans are $125 or $500 a month, or a Partner plan priced to your needs"). FAQ answers
+"a month" ("Monthly plans are $125 or $500 a month, or a Manage plan priced to your needs"). FAQ answers
 keep their own wording, because they must match the structured data.
 
 Current published prices:
@@ -850,8 +850,8 @@ Current published prices:
 | Automation add-ons | $750 each |
 | Brand identity | $1,500 |
 | Keep it running plan | $125/month |
-| Grow plan | $500/month |
-| Partner plan | Custom, priced with each client (no published price) |
+| Automate plan | $500/month |
+| Manage plan | Custom, priced with each client (no published price) |
 | Growth Audit & action plan | $350 (comes off a project booked within 30 days) |
 | Strategy session | $150 |
 | Google profile & reviews setup | $500 |
@@ -874,23 +874,27 @@ Advisor and Partner plans:
   and 1 small change a month within 5 business days; the client renews their own
   domain and hosting. It sells through checkout as `basic-care` (the old Basic
   care price, so existing Basic subscribers carry on unchanged).
-- **Grow** ($500/month): everything in Keep it running, up to 3 change requests a
+- **Automate** ($500/month; named Grow until 6 December 2026): we set up the
+  automations and keep them working as intended, and the client runs them. Also
+  everything in Keep it running, up to 3 change requests a
   month within 2 business days, a 60-minute strategy call, the Google profile and
   review replies looked after, a monthly report, and domain and hosting renewals
   handled at cost. Shown as the default plan.
-- **Partner** (custom, priced with each client after a call; no published price
-  since 5 December 2026): everything in Grow, a second call, up to 5 hours of
+- **Manage** (custom, priced with each client after a call; no published price
+  since 5 December 2026; named Partner until 6 December 2026): we manage the
+  systems we set up and help the client use them (never worded as doing
+  everything for them). Also everything in Automate, a second call, up to 5 hours of
   hands-on work, automations looked after, unlimited small site requests within
   1 business day, urgent issues the same day and a direct text line. It also
   covers stores, which used to take Commerce care.
 Their "Ask about" buttons go to `/contact/?package=grow` and `?package=partner`.
-Partner is never sold through checkout from the site: `/pay/` sends it to the
+Manage is never sold through checkout from the site: `/pay/` sends it to the
 contact form. The old `partner-plan` key in `server/plans.live-extra.json`
 still points at the old Partner Stripe price, which was archived on
 5 December 2026, so it can no longer start a checkout. Clients already on Essential,
 Growth or Commerce care keep those subscriptions on their existing terms.
-`/services/care-plans/` shows all three; `/services/monthly-plans/` covers Grow
-and Partner. Since 11 November 2026 One-page sells through checkout
+`/services/care-plans/` shows all three; `/services/monthly-plans/` covers Automate
+and Manage. Since 11 November 2026 One-page sells through checkout
 (`onepage-deposit`, `onepage-full`, `onepage-final`, from
 `server/plans.live-extra.json`).
 
@@ -912,7 +916,7 @@ what it offers, how to reach it). It was raised from
 $1,500. Each price appears in `pricing/index.html`, the four project prices
 again on the home page's price board, the project prices plus the three
 monthly plans in every page's JSON-LD `OfferCatalog`, and the Keep it running
-$125/month and Grow $500/month figures (and Partner "priced to your needs") in the FAQ answer
+$125/month and Automate $500/month figures (and Manage "priced to your needs") in the FAQ answer
 about monthly plans and the services page. The project tiers are also on `/start/` and the four city pages. Search
 for the old figure before changing one.
 
@@ -939,7 +943,7 @@ through a wrapper that gives up its box.
 The monthly prices are also inside hidden button names, which a search for
 the visible figure finds but a search for `aria-label` does not:
 `Start plan<span class="sr-only">: Keep it running, $125 a month</span>` on
-`/pay/` and `/pricing/`, and the "Ask about Grow" and "Ask about Partner"
+`/pay/` and `/pricing/`, and the "Ask about Automate" and "Ask about Manage"
 buttons on `/pricing/`. A repeated button always gets its unique name this
 way, from hidden words after the visible text, never from an `aria-label`
 that rewrites it.
