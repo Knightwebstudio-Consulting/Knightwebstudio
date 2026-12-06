@@ -28,7 +28,7 @@ there first. Then search the whole repo for the old figure (with and without a c
 `"price": "…"` form) and change every copy the README lists: the page itself, the home page price
 board, `/start/`, the four city pages, `/services/`, `/pricing/` (both the package table and the
 phone folders: `tools/check_pricing.py` compares them), `/pay/`, the hidden button names on
-`/pay/` and `/pricing/` (`<span class="sr-only">: Grow, $500 a month</span>`), the FAQ and its
+`/pay/` and `/pricing/` (`<span class="sr-only">: Automate, $500 a month</span>`), the FAQ and its
 JSON-LD, the terms, and every page's JSON-LD `OfferCatalog`. A package price also lives in `server/plans*.json` and in
 Stripe, so a price change there is two jobs: say so, and don't touch Stripe from here. Delivery
 times and support periods follow the same "search, then change every copy" rule.
