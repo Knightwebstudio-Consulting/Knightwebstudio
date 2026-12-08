@@ -883,8 +883,8 @@ Advisor and Partner plans:
 - **Manage** (custom, priced with each client after a call; no published price
   since 5 December 2026; named Partner until 6 December 2026): we manage the
   systems we set up and help the client use them (never worded as doing
-  everything for them). Also everything in Automate, a second call, up to 5 hours of
-  hands-on work, automations looked after, unlimited small site requests within
+  everything for them). Also everything in Automate, a second call, automations looked after
+  (hands-on hours removed 8 December 2026), unlimited small site requests within
   1 business day, urgent issues the same day and a direct text line. It also
   covers stores, which used to take Commerce care.
 Their "Ask about" buttons go to `/contact/?package=grow` and `?package=partner`.
